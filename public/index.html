@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MebelCraft AI Agent 3D</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <style>
+    :root { --bg:#0f172a; --panel:#1e293b; --border:#334155; --text:#f8fafc; --muted:#94a3b8; --accent:#3b82f6; --ok:#10b981; --warn:#f59e0b; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    body { background:var(--bg); color:var(--text); min-height:100vh; display:flex; flex-direction:column; }
+    header { background:var(--panel); border-bottom:1px solid var(--border); padding:10px 16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+    .brand { font-weight:700; font-size:16px; display:flex; align-items:center; gap:8px; }
+    .cmd-bar { display:flex; flex:1; min-width:240px; max-width:680px; gap:8px; }
+    .cmd-bar input { flex:1; background:var(--bg); border:1px solid var(--border); color:var(--text); padding:8px 12px; border-radius:8px; font-size:13px; }
+    button { background:var(--accent); color:#fff; border:none; padding:8px 12px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer; }
+    button.sec { background:#334155; } button.ok { background:var(--ok); } button.warn { background:var(--warn); color:#0f172a; }
+    .tabs { display:flex; gap:6px; padding:8px 16px; background:#162032; border-bottom:1px solid var(--border); overflow-x:auto; }
+    .tab { background:transparent; color:var(--muted); padding:6px 12px; border-radius:6px; white-space:nowrap; }
+    .tab.active { background:var(--accent); color:#fff; }
+    .main { flex:1; display:grid; grid-template-columns:1fr 340px; min-height:0; }
+    @media (max-width:900px) { .main { grid-template-columns:1fr; grid-template-rows:420px auto; } }
+    .viewport-wrap { position:relative; background:radial-gradient(circle at center,#1e293b 0%,#0b1120 100%); min-height:400px; }
+    #canvas3d { width:100%; height:100%; display:block; touch-action:none; }
+    .cube-hud { position:absolute; top:10px; right:10px; display:grid; grid-template-columns:repeat(3,1fr); gap:4px; background:rgba(15,23,42,0.85); padding:6px; border-radius:8px; border:1px solid var(--border); }
+    .cube-hud button { padding:4px 6px; font-size:11px; background:#334155; }
+    .controls-hud { position:absolute; bottom:10px; left:10px; right:10px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; background:rgba(15,23,42,0.85); padding:8px; border-radius:8px; border:1px solid var(--border); }
+    .sidebar { background:var(--panel); border-left:1px solid var(--border); padding:14px; overflow-y:auto; }
+    .card { background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:12px; }
+    .card h3 { font-size:14px; margin-bottom:8px; color:#e2e8f0; }
+    .stat-row { display:flex; justify-content:space-between; font-size:13px; padding:4px 0; border-bottom:1px solid #1e293b; }
+    .badge { display:inline-block; padding:3px 8px; border-radius:99px; font-size:11px; font-weight:600; }
+    .badge.ok { background:rgba(16,185,129,0.18); color:#34d399; }
+    table { width:100%; border-collapse:collapse; font-size:12px; }
+    th, td { text-align:left; padding:6px 4px; border-bottom:1px solid var(--border); }
+    .hidden { display:none !important; }
+    svg { width:100%; height:auto; background:#0b1120; border-radius:8px; border:1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">🪵 MebelCraft AI Agent <span class="badge ok">3D PRO</span></div>
+    <div class="cmd-bar">
+      <input id="aiInput" type="text" value="Garderob 1500x2200x600, 3 eshik, 5 polka, 2 tortma, eman" />
+      <button onclick="runPrompt()">Yaratish</button>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <button class="sec" onclick="preset('oshxona')">Oshxona</button>
+      <button class="sec" onclick="preset('garderob')">Garderob</button>
+      <button class="sec" onclick="preset('komod')">Komod</button>
+    </div>
+  </header>
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('tahlil', this)">🔍 Tahlil & Smeta</button>
+    <button class="tab" onclick="switchTab('raskroy', this)">✂️ Raskroy (2D)</button>
+    <button class="tab" onclick="switchTab('prisadka', this)">🔩 Prisadka & CNC</button>
+    <button class="tab" onclick="switchTab('yuklash', this)">📤 Fayl Yuklash</button>
+  </div>
+  <div class="main">
+    <div class="viewport-wrap" id="vpWrap">
+      <canvas id="canvas3d"></canvas>
+      <div class="cube-hud">
+        <button onclick="setView('front')">Oldi</button><button onclick="setView('top')">Tepa</button><button onclick="setView('iso')">3D</button>
+        <button onclick="setView('left')">Chap</button><button onclick="setView('right')">O'ng</button><button onclick="setView('back')">Orqa</button>
+      </div>
+      <div class="controls-hud">
+        <button class="sec" id="btnXray" onclick="toggleXray()">Rentgen: O'chiq</button>
+        <button class="sec" id="btnDoors" onclick="toggleDoors()">Eshik ochish</button>
+        <button class="sec" id="btnHideFasad" onclick="toggleFasad()">Fasadni yashirish</button>
+        <label style="font-size:12px;color:#cbd5e1;display:flex;align-items:center;gap:6px;">Ajratish: <input id="explodeRange" type="range" min="0" max="100" value="0" oninput="build3D()" /></label>
+      </div>
+    </div>
+    <aside class="sidebar">
+      <div id="tab-tahlil">
+        <div class="card"><h3>📊 Model Parametrlari</h3><div id="modelStats"></div></div>
+        <div class="card"><h3>⚠️ Muhandislik Tahlili</h3><div id="defectBox"></div></div>
+        <div class="card"><h3>💰 Smeta (UZS)</h3><div id="costBox"></div></div>
+      </div>
+      <div id="tab-raskroy" class="hidden">
+        <div class="card"><h3>✂️ 2D Raskroy (2750×1830)</h3><div id="raskroyInfo" style="font-size:12px;margin-bottom:8px;color:#94a3b8;"></div><svg id="raskroySvg" viewBox="0 0 275 183"></svg></div>
+        <div class="card"><h3>📋 Detallar</h3><table id="partsTable"></table></div>
+      </div>
+      <div id="tab-prisadka" class="hidden">
+        <div class="card"><h3>🔩 Furnitura va 32mm Prisadka</h3><div id="hwBox"></div><button class="ok" style="width:100%;margin-top:10px;" onclick="downloadCSV()">📥 CNC CSV Yuklash</button></div>
+      </div>
+      <div id="tab-yuklash" class="hidden">
+        <div class="card"><h3>📤 Spetsifikatsiya Yuklash</h3><input type="file" id="fileUp" accept=".csv,.txt" onchange="handleFileUpload(event)" style="font-size:12px;width:100%;" /><div id="uploadResult" style="margin-top:10px;font-size:12px;"></div></div>
+      </div>
+    </aside>
+  </div>
+<script>
+if (window.Telegram && window.Telegram.WebApp) { window.Telegram.WebApp.ready(); window.Telegram.WebApp.expand(); }
+const MATS = { oq:{name:"Oq LDSP 16mm",price:480000,color:0xf1f5f9}, eman:{name:"Eman LDSP 16mm",price:560000,color:0xc89b6e}, antratsit:{name:"Antratsit LDSP 16mm",price:590000,color:0x374151}, yongoq:{name:"Yong'oq LDSP 16mm",price:620000,color:0x7c4a2d} };
+let state = { type:"garderob", w:1500, h:2200, d:600, doors:3, shelves:5, drawers:2, mat:"eman" };
+let xray=false, openDoors=false, hideFasad=false, scene, camera, renderer, controls, rootGroup;
+function initURLParams() {
+  const p = new URLSearchParams(window.location.search);
+  if (p.has("w")) {
+    state.w = parseInt(p.get("w"))||1200; state.h = parseInt(p.get("h"))||2100; state.d = parseInt(p.get("d"))||600;
+    state.doors = parseInt(p.get("doors")||"2"); state.shelves = parseInt(p.get("shelves")||"4"); state.drawers = parseInt(p.get("drawers")||"2");
+    state.mat = MATS[p.get("mat")] ? p.get("mat") : "eman"; state.type = p.get("type")||"garderob";
+    document.getElementById("aiInput").value = `${state.type} ${state.w}x${state.h}x${state.d}, ${state.doors} eshik, ${state.shelves} polka, ${state.drawers} tortma, ${state.mat}`;
+  }
+}
+function parsePrompt(text) {
+  const low = text.toLowerCase();
+  const dims = low.match(/(\d{3,4})\s*[xх×*]\s*(\d{3,4})\s*[xх×*]\s*(\d{3,4})/);
+  if (dims) { state.w=+dims[1]; state.h=+dims[2]; state.d=+dims[3]; }
+  const dr = low.match(/(\d+)\s*eshik/); if (dr) state.doors=+dr[1];
+  const sh = low.match(/(\d+)\s*polka/); if (sh) state.shelves=+sh[1];
+  const dw = low.match(/(\d+)\s*tortma/); if (dw) state.drawers=+dw[1];
+  for (const k of Object.keys(MATS)) if (low.includes(k)) state.mat=k;
+  state.type = low.includes("oshxona") ? "oshxona" : (low.includes("komod") ? "komod" : "garderob");
+}
+function preset(t) {
+  if (t==="oshxona") document.getElementById("aiInput").value="Oshxona 800x820x560, 2 eshik, 2 polka, 0 tortma, oq";
+  if (t==="garderob") document.getElementById("aiInput").value="Garderob 1500x2200x600, 3 eshik, 5 polka, 2 tortma, eman";
+  if (t==="komod") document.getElementById("aiInput").value="Komod 900x850x450, 0 eshik, 1 polka, 4 tortma, antratsit";
+  runPrompt();
+}
+function runPrompt() { parsePrompt(document.getElementById("aiInput").value); build3D(); renderAnalytics(); }
+function init3D() {
+  const canvas=document.getElementById("canvas3d"), wrap=document.getElementById("vpWrap");
+  scene=new THREE.Scene(); camera=new THREE.PerspectiveCamera(45, wrap.clientWidth/wrap.clientHeight, 0.1, 100);
+  camera.position.set(2.2,1.8,2.8); renderer=new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2)); renderer.setSize(wrap.clientWidth,wrap.clientHeight);
+  controls=new THREE.OrbitControls(camera, renderer.domElement); controls.enableDamping=true; controls.target.set(0,1.0,0);
+  scene.add(new THREE.AmbientLight(0xffffff,0.7)); const dir=new THREE.DirectionalLight(0xffffff,0.8); dir.position.set(4,6,5); scene.add(dir);
+  scene.add(new THREE.GridHelper(6,20,0x334155,0x1e293b)); rootGroup=new THREE.Group(); scene.add(rootGroup);
+  new ResizeObserver(()=>{ if(!wrap.clientWidth||!wrap.clientHeight) return; camera.aspect=wrap.clientWidth/wrap.clientHeight; camera.updateProjectionMatrix(); renderer.setSize(wrap.clientWidth,wrap.clientHeight); }).observe(wrap);
+  (function anim(){ requestAnimationFrame(anim); controls.update(); renderer.render(scene,camera); })();
+}
+function setView(v) {
+  const cy=(state.h/1000)/2; controls.target.set(0,cy,0);
+  if(v==="front") camera.position.set(0,cy,3.2); if(v==="back") camera.position.set(0,cy,-3.2);
+  if(v==="left") camera.position.set(-3.2,cy,0); if(v==="right") camera.position.set(3.2,cy,0);
+  if(v==="top") camera.position.set(0,4.0,0.01); if(v==="iso") camera.position.set(2.2,cy+0.8,2.8);
+}
+function toggleXray(){ xray=!xray; document.getElementById("btnXray").textContent="Rentgen: "+(xray?"Yoniq":"O'chiq"); build3D(); }
+function toggleDoors(){ openDoors=!openDoors; document.getElementById("btnDoors").textContent=openDoors?"Eshik yopish":"Eshik ochish"; build3D(); }
+function toggleFasad(){ hideFasad=!hideFasad; document.getElementById("btnHideFasad").textContent=hideFasad?"Fasadni ko'rsatish":"Fasadni yashirish"; build3D(); }
+function addBox(w,h,d,x,y,z,color,isFasad=false){
+  if(isFasad&&hideFasad) return null;
+  const geo=new THREE.BoxGeometry(w,h,d), mat=new THREE.MeshStandardMaterial({color,roughness:0.6,metalness:0.1,transparent:xray,opacity:xray?0.35:1});
+  const m=new THREE.Mesh(geo,mat); m.position.set(x,y,z); m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:0x0f172a})));
+  rootGroup.add(m); return m;
+}
+function addFastener(x,y,z,color){ const m=new THREE.Mesh(new THREE.CylinderGeometry(0.008,0.008,0.014,12),new THREE.MeshStandardMaterial({color,metalness:0.8})); m.position.set(x,y,z); rootGroup.add(m); }
+function build3D(){
+  while(rootGroup.children.length) rootGroup.remove(rootGroup.children[0]);
+  const W=state.w/1000, H=state.h/1000, D=state.d/1000, T=0.016, exp=(document.getElementById("explodeRange").value/100)*0.35, col=MATS[state.mat].color, legH=0.1;
+  addBox(T,H-legH,D,-W/2+T/2-exp,legH+(H-legH)/2,0,col); addBox(T,H-legH,D,W/2-T/2+exp,legH+(H-legH)/2,0,col);
+  addBox(W-2*T,T,D,0,H-T/2+exp,0,col); addBox(W-2*T,T,D,0,legH+T/2-exp*0.3,0,col);
+  addBox(W-0.01,H-legH-0.01,0.004,0,legH+(H-legH)/2,-D/2-exp,0x94a3b8);
+  addFastener(-W/2+0.02,H-0.03,D/2-0.06,0xf59e0b); addFastener(W/2-0.02,H-0.03,D/2-0.06,0xf59e0b);
+  const hasDiv=state.w>900; if(hasDiv) addBox(T,H-legH-2*T,D-0.02,0,legH+(H-legH)/2,0,col);
+  for(let i=1;i<=state.shelves;i++){
+    const sy=legH+((H-legH)/(state.shelves+1))*i;
+    if(hasDiv){ addBox((W-3*T)/2,T,D-0.03,-W/4,sy,0,col); addBox((W-3*T)/2,T,D-0.03,W/4,sy,0,col); }
+    else addBox(W-2*T,T,D-0.03,0,sy,0,col);
+  }
+  if(state.doors>0){
+    const dw=(W-(state.doors+1)*0.003)/state.doors, dh=H-legH-0.01;
+    for(let i=0;i<state.doors;i++){
+      const dx=-W/2+0.003+dw/2+i*(dw+0.003), dz=D/2+T/2+exp+(openDoors?0.18:0);
+      const dm=addBox(dw,dh,T,dx,legH+dh/2,dz,col,true);
+      if(dm){ const hm=new THREE.Mesh(new THREE.BoxGeometry(0.012,0.14,0.018),new THREE.MeshStandardMaterial({color:0xcbd5e1,metalness:0.9})); hm.position.set((i%2===0?1:-1)*(dw/2-0.04),state.type==="oshxona"?-dh/2+0.1:0,T/2+0.01); dm.add(hm); }
+    }
+  }
+}
+function renderAnalytics(){
+  const hasDiv=state.w>900, shelfW=hasDiv?Math.round((state.w-48)/2):state.w-32, doorW=state.doors>0?Math.round((state.w-(state.doors+1)*3)/state.doors):0;
+  const parts=[{name:"Yon devor",w:state.d,h:state.h,q:2},{name:"Ustki/Pastki",w:state.w-32,h:state.d,q:2},{name:"Polka",w:shelfW,h:state.d-30,q:state.shelves}];
+  if(hasDiv) parts.push({name:"O'rta ustun",w:state.d-20,h:state.h-132,q:1});
+  if(state.doors>0) parts.push({name:"Eshik",w:doorW,h:state.h-110,q:state.doors});
+  const area=parts.reduce((a,p)=>a+(p.w*p.h*p.q)/1e6,0), sheets=Math.max(1,Math.ceil((area*1.15)/5.0325)), ldspCost=sheets*MATS[state.mat].price, hwCost=state.doors*72000+state.drawers*85000+95000, total=Math.round((ldspCost+hwCost)*1.3);
+  document.getElementById("modelStats").innerHTML=`<div class="stat-row"><span>O'lcham:</span><b>${state.w}×${state.h}×${state.d} mm</b></div><div class="stat-row"><span>Material:</span><b>${MATS[state.mat].name}</b></div><div class="stat-row"><span>Maydon:</span><b>${area.toFixed(2)} m² (${sheets} list)</b></div>`;
+  const defs=[]; if(shelfW>850) defs.push(`Polka keng (${shelfW} mm).`); if(doorW>600) defs.push(`Eshik keng (${doorW} mm).`);
+  document.getElementById("defectBox").innerHTML=defs.length?defs.map(d=>`<div style="color:#f87171;font-size:12px;margin-bottom:6px;">⚠️ ${d}</div>`).join("")+`<button class="warn" style="width:100%" onclick="autoFix()">🛠 Avtomatik Tuzatish</button>`:`<span class="badge ok">✅ Kamchilik topilmadi</span>`;
+  document.getElementById("costBox").innerHTML=`<div class="stat-row"><span>LDSP:</span><b>${ldspCost.toLocaleString()} so'm</b></div><div class="stat-row"><span>Furnitura:</span><b>${hwCost.toLocaleString()} so'm</b></div><div class="stat-row"><span>Jami:</span><b style="color:#34d399;">${total.toLocaleString()} so'm</b></div>`;
+  document.getElementById("raskroyInfo").textContent=`${sheets} ta list (2750×1830 mm), maydon: ${area.toFixed(2)} m²`;
+  document.getElementById("partsTable").innerHTML=`<tr><th>Detal</th><th>O'lcham</th><th>Soni</th></tr>`+parts.map(p=>`<tr><td>${p.name}</td><td>${p.w}×${p.h}</td><td>${p.q}</td></tr>`).join("");
+  let x=2,y=2,rhMax=0,rects=""; parts.forEach(p=>{for(let q=0;q<p.q;q++){const rw=Math.max(8,p.w/10),rh=Math.max(8,p.h/10);if(x+rw>273){x=2;y+=rhMax+2;rhMax=0;}if(y+rh<=181){rects+=`<rect x="${x}" y="${y}" width="${rw}" height="${rh}" fill="#3b82f6" fill-opacity="0.35" stroke="#60a5fa" stroke-width="0.6"/>`;x+=rw+2;rhMax=Math.max(rhMax,rh);}}});
+  document.getElementById("raskroySvg").innerHTML=rects;
+  document.getElementById("hwBox").innerHTML=`<div class="stat-row"><span>Oshiq-moshiq:</span><b>${state.doors*3} ta</b></div><div class="stat-row"><span>Eksentrik:</span><b>8 ta</b></div><div class="stat-row"><span>Konfirmat:</span><b>${12+state.shelves*4} ta</b></div><div class="stat-row"><span>Tortma relsi:</span><b>${state.drawers} juft</b></div>`;
+}
+function autoFix(){ if(state.doors>0&&state.w/state.doors>550) state.doors=Math.ceil(state.w/500); build3D(); renderAnalytics(); }
+function switchTab(n,btn){ ["tahlil","raskroy","prisadka","yuklash"].forEach(t=>document.getElementById("tab-"+t).classList.add("hidden")); document.getElementById("tab-"+n).classList.remove("hidden"); document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); }
+function downloadCSV(){ const csv="Detal,Eni,Boyi,Soni\nYon devor,"+state.d+","+state.h+",2\n"; const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download="mebelcraft_prisadka.csv"; a.click(); }
+function handleFileUpload(e){ const f=e.target.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{ document.getElementById("uploadResult").innerHTML=`✅ <b>${f.name}</b> yuklandi (${r.result.split(/\r?\n/).filter(l=>l.trim()).length} qator).`; }; r.readAsText(f); }
+initURLParams(); init3D(); build3D(); renderAnalytics();
+</script>
+</body>
+</html>
