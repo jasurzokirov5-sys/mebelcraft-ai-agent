@@ -163,6 +163,7 @@
           <h2 class="text-sm font-bold text-white">🎛️ Eshik, Polka, Tortma va O'rta Baka</h2>
           <div class="flex items-center gap-1.5">
             <button id="btnAddDividerQuick" class="rounded-lg bg-blue-600/30 border border-blue-500/50 px-2.5 py-1 text-[11px] font-semibold text-blue-200 hover:bg-blue-600/50">➕ O'rta baka</button>
+            <button id="btnAddRodQuick" class="rounded-lg bg-purple-600/30 border border-purple-500/50 px-2.5 py-1 text-[11px] font-semibold text-purple-200 hover:bg-purple-600/50">➕ Shtanga</button>
             <button id="btnResetManual" class="rounded-lg bg-slate-800 border border-slate-600 px-2 py-1 text-[11px] font-medium text-slate-300 hover:bg-slate-700">♻️ Standart</button>
           </div>
         </div>
@@ -246,6 +247,13 @@
           <div class="mb-1.5 text-xs font-semibold text-blue-300">🧱 O‘rta baka joylashuvi (Chap ↔️ O‘ng, mm)</div>
           <div id="manualDividersBox" class="grid grid-cols-1 gap-2 sm:grid-cols-2"></div>
         </div>
+        <div id="manualRodsWrap" class="mt-2.5 hidden rounded-xl border border-purple-500/30 bg-slate-900/60 p-2.5">
+          <div class="mb-1.5 flex items-center justify-between gap-2">
+            <div class="text-xs font-semibold text-purple-300">🪝 Shtanga (Erkin joylashtirish: Tepa/Past &amp; Oldi/Orqa, mm)</div>
+            <button id="btnAddRodPanel" class="rounded bg-purple-600/40 border border-purple-500/50 px-2 py-0.5 text-[10px] font-semibold text-purple-100 hover:bg-purple-600/60">➕ Yana shtanga</button>
+          </div>
+          <div id="manualRodsBox" class="grid grid-cols-1 gap-2 sm:grid-cols-2"></div>
+        </div>
       </div>
 
       <!-- Parameters Panel -->
@@ -295,6 +303,33 @@
           <div>
             <label class="text-[11px] text-slate-400">Stoleshnitsa (20 xil)</label>
             <select id="inpStoleshnitsa" class="mt-0.5 w-full rounded-lg border border-slate-600 bg-slate-900 px-2 py-1.5 text-xs text-white"></select>
+          </div>
+          <div>
+            <label class="text-[11px] text-slate-400">Fasad turi (9 xil)</label>
+            <select id="inpFacadeType" class="mt-0.5 w-full rounded-lg border border-slate-600 bg-slate-900 px-2 py-1.5 text-xs text-white">
+              <option value="oddiy">Oddiy ochiladigan</option>
+              <option value="kupe">Kupe (suriladigan)</option>
+              <option value="push_to_open">Push-to-open</option>
+              <option value="tutqichli">Tutqichli</option>
+              <option value="profil">Profil tutqichli</option>
+              <option value="ramkali">Ramkali</option>
+              <option value="shisha">Shisha</option>
+              <option value="akril">Akril</option>
+              <option value="buklanadigan">Buklanadigan</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[11px] text-slate-400">Furnitura brendi</label>
+            <select id="inpHardwareBrand" class="mt-0.5 w-full rounded-lg border border-slate-600 bg-slate-900 px-2 py-1.5 text-xs text-white">
+              <option value="Tasdiqlanmagan">Tasdiqlanmagan (so‘ralsin)</option>
+              <option value="Hettich">Hettich</option>
+              <option value="Blum">Blum</option>
+              <option value="Grass">Grass</option>
+              <option value="GTV">GTV</option>
+              <option value="Samet">Samet</option>
+              <option value="Boyard">Boyard</option>
+              <option value="Hafele">Hafele</option>
+            </select>
           </div>
         </div>
       </div>
@@ -378,7 +413,13 @@
         <div class="glass rounded-2xl p-4">
           <div class="mb-2 flex items-center justify-between">
             <h2 class="text-sm font-bold text-white">✂️ 2D Raskroy (2800 × 2070 mm)</h2>
-            <span id="raskroyStats" class="rounded-lg bg-blue-500/20 px-2 py-1 text-xs font-semibold text-blue-300">1 list • 0% chiqindi</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btnRaskroyMat" class="rounded-lg border border-slate-600 bg-slate-800 px-2 py-1 text-[11px] font-semibold text-amber-300 hover:bg-slate-700">LDSP 16mm</button>
+              <button id="btnRaskroyPrev" class="rounded-lg border border-slate-600 bg-slate-800 px-2 py-1 text-[11px] text-white hover:bg-slate-700">◀</button>
+              <span id="raskroyPageLbl" class="text-[11px] font-semibold text-slate-200">List 1/1</span>
+              <button id="btnRaskroyNext" class="rounded-lg border border-slate-600 bg-slate-800 px-2 py-1 text-[11px] text-white hover:bg-slate-700">▶</button>
+              <span id="raskroyStats" class="rounded-lg bg-blue-500/20 px-2 py-1 text-xs font-semibold text-blue-300">1 list • 0% chiqindi</span>
+            </div>
           </div>
           <canvas id="raskroyCanvas" width="560" height="414" class="w-full rounded-xl border border-slate-700 bg-slate-950"></canvas>
           <p class="mt-2 text-[11px] text-slate-400">Har bir to'rtburchak detal o'lchami (mm) va kromka hisobi bilan joylashtirilgan.</p>
@@ -406,6 +447,71 @@
               <tbody id="prisadkaBody" class="divide-y divide-slate-800"></tbody>
             </table>
           </div>
+        </div>
+
+        <div class="glass rounded-2xl p-4 border border-cyan-500/30">
+          <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-cyan-300">💻 BAZIS-Mebelshik API (.js) Skript &amp; Linter</h2>
+              <p class="text-[11px] text-slate-400">Standart: 16mm LDSP • 4mm HDF • Kromka 2mm kompensatsiya • 1.5–2mm zazor • Teleskopik 12.7mm/tomon</p>
+            </div>
+          </div>
+          <div class="mb-2.5 grid grid-cols-2 gap-2 text-[11px]">
+            <div>
+              <label class="text-slate-400">Kromka kompensatsiyasi</label>
+              <select id="bazisEdgeComp" class="mt-0.5 w-full rounded-lg border border-slate-600 bg-slate-900 px-2 py-1.5 text-white">
+                <option value="2">2 mm PVX (−2 mm / tomon)</option>
+                <option value="1.5">2 mm PVX (−1.5 mm / tomon)</option>
+                <option value="0">0.4 mm PVX (0 mm o‘zgarmaydi)</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-slate-400">Orqa devor (HDF 4 mm)</label>
+              <select id="bazisHdfMode" class="mt-0.5 w-full rounded-lg border border-slate-600 bg-slate-900 px-2 py-1.5 text-white">
+                <option value="groove">Pazga (10 mm kirgan)</option>
+                <option value="overlay">Ustidan qoqilgan (−4 mm)</option>
+              </select>
+            </div>
+          </div>
+          <div class="mb-2.5 flex flex-wrap items-center gap-3 text-[11px] text-slate-300">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input id="bazisGrainLock" type="checkbox" checked class="accent-cyan-500" />
+              <span>🌲 Tolalar yo‘nalishi (90° aylantirmaslik)</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input id="bazisKupeMode" type="checkbox" class="accent-amber-500" />
+              <span>🚪 Kupe eshiklari (rels bilan)</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input id="bazisIncludeCNC" type="checkbox" checked class="accent-emerald-500" />
+              <span>🔩 Furnitura &amp; paz (AddFastener/MakeCut)</span>
+            </label>
+          </div>
+          <div class="mb-2.5 flex flex-wrap gap-2">
+            <button id="btnGenBazisJS" class="rounded-xl bg-cyan-600 px-3 py-2 text-xs font-semibold text-white hover:bg-cyan-500">⚙️ BAZIS .js Yaratish</button>
+            <button id="btnValidateBazisJS" class="rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-500">✅ Sintaksis Tekshirish</button>
+            <button id="btnDownloadBazisJS" class="rounded-xl bg-amber-600 px-3 py-2 text-xs font-semibold text-white hover:bg-amber-500">⬇️ .js Yuklash (Bazis\Scripts)</button>
+          </div>
+          <div id="bazisNestingStats" class="mb-2 rounded-lg border border-slate-700/80 bg-slate-900/70 px-2.5 py-1.5 text-[11px] text-slate-300"></div>
+          <div id="bazisLintStatus" class="mb-2 rounded-lg border border-slate-700/80 bg-slate-900/70 px-2.5 py-1.5 text-[11px] text-slate-300">Skript hali yaratilmadi.</div>
+          <pre id="bazisCodePreview" class="max-h-56 overflow-auto rounded-xl border border-slate-700 bg-slate-950 p-2.5 text-[10px] text-cyan-200 leading-relaxed">// "BAZIS .js Yaratish" tugmasini bosing...</pre>
+  
+        </div>
+        <!-- Master Skill: 12-bo'limli Ishlab Chiqarish Hujjati & 11-bandli Tekshiruv -->
+        <div class="glass rounded-2xl p-4 border border-violet-500/40">
+          <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-violet-300">📋 Ishlab Chiqarish Hujjati (12-bo‘lim)</h2>
+              <p class="text-[11px] text-slate-400">Universal Furniture Engineer — 11-bandli avtomatik tekshiruv va yig‘ish pasporti</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button id="btnGenMasterDoc" class="rounded-xl bg-violet-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-violet-500">📊 Hujjatni Yangilash</button>
+              <button id="btnCopyMasterDoc" class="rounded-xl bg-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-600">📋 Nusxalash</button>
+            </div>
+          </div>
+          <div id="masterCheckSummary" class="mb-2 rounded-lg border border-slate-700/80 bg-slate-900/70 px-2.5 py-1.5 text-[11px] text-slate-300">Tekshiruv tayyor emas — tugmani bosing.</div>
+          <div id="masterCheckList" class="mb-2.5 grid grid-cols-1 gap-1.5 text-[11px]"></div>
+          <pre id="masterDocPreview" class="max-h-60 overflow-auto rounded-xl border border-slate-700 bg-slate-950 p-2.5 text-[10px] text-violet-100 leading-relaxed whitespace-pre-wrap">// "Hujjatni Yangilash" tugmasini bosing...</pre>
         </div>
       </div>
 
@@ -691,6 +797,7 @@
       manualDoorFlip: [],   // false = left hinge, true = right hinge
       dividers: 0,          // o'rta baka (vertical dividers) count
       manualDividersX: [],  // custom X positions in mm from left inner wall
+      rods: [],             // custom clothes rods: [{ y: mm, z: mm, sec: -1|0|1.. }]
       shelfWidthPct: 100,   // % of inner width
       drawerWidthPct: 100,  // % of inner width
       doorHeightPct: 100,   // % of cabinet height
@@ -712,12 +819,12 @@
         { id: 'kb2', kind: 'pas_gaz', name: 'PAS_BLOK GAZ', zone: 'pas', w: 600, h: 850, d: 600, doors: 1, shelves: 1, corner: false },
         { id: 'kb3', kind: 'pas_kargo', name: 'PAS_BLOK KARGO GOLA', zone: 'pas', w: 310, h: 850, d: 600, doors: 0, shelves: 2, corner: false },
         { id: 'kb4', kind: 'pas_2fasad', name: 'PAS_BLOK 2 FASAD', zone: 'pas', w: 800, h: 850, d: 600, doors: 2, shelves: 1, corner: false },
-        { id: 'kb5', kind: 'moyka', name: 'MOYKA_BLOK', zone: 'pas', w: 900, h: 850, d: 600, doors: 2, shelves: 0, corner: true },
+        { id: 'kb5', kind: 'moyka', name: 'MOYKA_BLOK', zone: 'pas', w: 1050, h: 850, d: 600, doors: 2, shelves: 0, gluxoy: 350, gluxoySide: 'right', corner: true },
         { id: 'kb6', kind: 'orta_1', name: "O'RTA BLOK (1) POLKASIZ", zone: 'orta', w: 600, h: 600, d: 350, doors: 1, shelves: 0, corner: false },
         { id: 'kb7', kind: 'orta_2', name: "O'RTA BLOK (2) POLKALI", zone: 'orta', w: 760, h: 600, d: 350, doors: 2, shelves: 2, corner: false },
-        { id: 'kb8', kind: 'orta_2', name: "O'RTA BLOK (2) POLKALI (Burchak)", zone: 'orta', w: 760, h: 600, d: 350, doors: 2, shelves: 2, corner: true },
+        { id: 'kb8', kind: 'orta_2', name: "O'RTA BLOK (2) POLKALI (Burchak)", zone: 'orta', w: 960, h: 600, d: 350, doors: 2, shelves: 2, gluxoy: 320, gluxoySide: 'right', corner: true },
         { id: 'kb9', kind: 'tepa_2', name: 'TEPA BLOK 2 FASAD', zone: 'tepa', w: 1360, h: 350, d: 600, doors: 2, shelves: 0, corner: false },
-        { id: 'kb10', kind: 'tepa_2', name: 'TEPA BLOK 2 FASAD (Burchak)', zone: 'tepa', w: 760, h: 350, d: 600, doors: 2, shelves: 0, corner: true }
+        { id: 'kb10', kind: 'tepa_2', name: 'TEPA BLOK 2 FASAD (Burchak)', zone: 'tepa', w: 960, h: 350, d: 600, doors: 2, shelves: 0, gluxoy: 320, gluxoySide: 'right', corner: true }
       ],
       parts: [],
       issues: [],
@@ -760,10 +867,13 @@
       const issues = [];
       const holes = [];
 
+      state.collisions = [];
+      state.collidingDoors = new Set();
+      state.collidingDrawers = new Set();
+      state.floatingDoors = new Set();
+      state.structuralAlerts = [];
+
       if (type === 'kuxnya') {
-        state.collisions = [];
-        state.collidingDoors = new Set();
-        state.collidingDrawers = new Set();
         let totalPasW = 0;
         if (state.kitchenBlocks.length === 0) {
           issues.push({ level: 'warn', text: 'Oshxona bo‘limida bloklar yo‘q. Yuqoridagi "+ Penal", "+ Moyka Blok" tugmalari orqali blok qo‘shing.' });
@@ -773,7 +883,13 @@
           const bh = Math.max(200, b.h || 850);
           const bd = Math.max(200, b.d || 600);
           const innerBW = Math.max(100, bw - 2 * th);
-          const bErr = state.forceErrorDemo || (b.doors > 0 && bw / b.doors > 650);
+          const kGluxoy = (b.doors > 0 && (b.gluxoy || 0) > 0) ? Math.min(bw - 150, Math.max(0, b.gluxoy || 0)) : 0;
+          const kDoorsAreaW = Math.max(100, bw - kGluxoy);
+          const kDivs = b.dividers || 0;
+          const kDoorW = b.doors > 0 ? kDoorsAreaW / b.doors : 0;
+          const kTooWide = (b.doors > 0 && kDoorW > 650);
+          const kFloating = (b.doors > 2 && kDivs === 0);
+          const bErr = state.forceErrorDemo || kTooWide || kFloating;
           if (b.zone === 'pas' || b.zone === 'penal') totalPasW += bw;
 
           parts.push({ name: `${b.name} (Yon devor)`, w: bd, h: bh, qty: 2, err: false });
@@ -782,8 +898,11 @@
           if (b.shelves > 0) {
             parts.push({ name: `${b.name} (Polka)`, w: innerBW, h: bd - 30, qty: b.shelves, err: false });
           }
+          if (kGluxoy > 0) {
+            parts.push({ name: `${b.name} (Gluxoy / Falshpanel)`, w: kGluxoy - 2, h: bh - 10, qty: 1, err: false });
+          }
           if (b.doors > 0) {
-            parts.push({ name: `${b.name} (Eshik Fasad)`, w: Math.round(bw / b.doors) - 4, h: bh - 10, qty: b.doors, err: bErr });
+            parts.push({ name: `${b.name} (Eshik Fasad)`, w: Math.round(kDoorW) - 4, h: bh - 10, qty: b.doors, err: bErr });
           }
           if (b.kind === 'pas_kargo') {
             parts.push({ name: `${b.name} (Kargo Fasad)`, w: bw - 4, h: bh - 10, qty: 1, err: false });
@@ -803,8 +922,16 @@
               });
             }
           }
+          if (b.dividers > 0) {
+            parts.push({ name: `${b.name} (O'rta baka)`, w: bd - 20, h: bh - 2 * th, qty: b.dividers, err: false });
+          }
           if (bErr) {
-            issues.push({ level: 'error', text: `${b.name}: har bir eshik eni (${Math.round(bw / b.doors)} mm) katta — eshik sonini oshiring yoki kenglikni kamaytiring.` });
+            const reasonTxt = kFloating
+              ? `#${bIdx + 1} ${b.name}: ${b.doors} ta eshik uchun O‘rta baka yo‘q — o‘rtadagi eshik petlyasi havoda turibdi!`
+              : `#${bIdx + 1} ${b.name}: har bir eshik eni (${Math.round(kDoorW)} mm > 650 mm) katta — petlya og‘irlikdan osiladi!`;
+            const fixTxt = `Yechim: O‘rta baka qo‘shing, eshik sonini oshiring yoki petlya tomonini moslang.`;
+            issues.push({ level: 'error', text: `${reasonTxt} ${fixTxt}` });
+            state.structuralAlerts.push({ type: 'k_block', blockIdx: bIdx, text: reasonTxt, fix: fixTxt });
           }
         });
         if (totalPasW > 0) {
@@ -867,13 +994,7 @@
       }
 
       // Structural & Collision detection (Floating doors, unsupported shelves, door-drawer hits)
-      state.collisions = [];
-      state.collidingDoors = new Set();
-      state.collidingDrawers = new Set();
-      state.floatingDoors = new Set();
-      state.structuralAlerts = [];
-
-      if (type !== 'spalniy') {
+      if (type !== 'spalniy' && type !== 'kuxnya') {
         const innerLeftMm = -w / 2 + th;
         const innerWMm = Math.max(200, w - 2 * th);
         const divBoundsMm = [0, ...[...state.manualDividersX].sort((a, b) => a - b), innerWMm];
@@ -1133,6 +1254,11 @@
 
         // Build clickable solution buttons and wait for user choice
         const solBtns = [];
+        const kAlerts = state.structuralAlerts.filter(a => a.type === 'k_block');
+        kAlerts.forEach(ka => {
+          solBtns.push(`<button data-sol="k_add_divider_${ka.blockIdx}" class="sol-btn rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-emerald-500 shadow">➕ #${ka.blockIdx + 1} ga O‘rta baka & Eshik qo‘shish</button>`);
+          solBtns.push(`<button data-sol="k_flip_hinges_${ka.blockIdx}" class="sol-btn rounded-lg bg-blue-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-blue-500 shadow">🔄 #${ka.blockIdx + 1} Petlya tomonini moslash</button>`);
+        });
         const alertTypes = new Set(allAlerts.map(a => a.type || a.fixType));
         if (alertTypes.has('floating_door')) {
           solBtns.push(`<button data-sol="add_dividers_for_doors" class="sol-btn rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-emerald-500 shadow">➕ O‘rta baka qo‘shish (petlya tagiga)</button>`);
@@ -1247,64 +1373,69 @@
     }
 
     // --- 2D Raskroy Shelf-Packing Canvas ---
+    let raskroySheetIdx = 0;
+    let raskroyMatGroup = 'LDSP';
     function drawRaskroy2D() {
       const canvas = document.getElementById('raskroyCanvas');
+      if (!canvas) return;
       const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
       const sheetW = 2800, sheetH = 2070;
-      const scale = canvas.width / sheetW;
+      const scaleX = W / sheetW, scaleY = H / sheetH;
+      const grainLock = (raskroyMatGroup === 'LDSP') && !!document.getElementById('bazisGrainLock')?.checked;
+      const filteredParts = (state.parts || []).filter(p => {
+        const isHdf = /hdf|orqa devor/i.test(p.name || '');
+        return raskroyMatGroup === 'HDF' ? isHdf : !isHdf;
+      });
+      const nest = calculate_sheet_nesting(filteredParts, sheetW, sheetH, 4, grainLock);
+      const layouts = nest.sheetLayouts || [];
+      if (raskroySheetIdx >= layouts.length) raskroySheetIdx = Math.max(0, layouts.length - 1);
 
-      ctx.fillStyle = '#020617';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // Sheet border
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, W, H);
       ctx.strokeStyle = '#334155';
       ctx.lineWidth = 2;
-      ctx.strokeRect(1, 1, canvas.width - 2, canvas.height - 2);
+      ctx.strokeRect(2, 2, W - 4, H - 4);
 
-      let curX = 15, curY = 15, rowH = 0, sheets = 1, usedArea = 0;
-      const flatParts = [];
-      state.parts.forEach(p => {
-        if (p.name.includes('HDF')) return;
-        for (let i = 0; i < p.qty; i++) flatParts.push({ name: p.name, w: p.w, h: p.h });
+      const curSheet = layouts[raskroySheetIdx] || [];
+      const colors = ['#2563eb', '#059669', '#d97706', '#7c3aed', '#db2777', '#0891b2'];
+      curSheet.forEach((p, idx) => {
+        const px = p.x * scaleX, py = p.y * scaleY;
+        const pw = Math.max(4, p.w * scaleX), ph = Math.max(4, p.h * scaleY);
+        ctx.fillStyle = colors[idx % colors.length] + 'cc';
+        ctx.fillRect(px, py, pw, ph);
+        ctx.strokeStyle = '#f8fafc';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(px, py, pw, ph);
+        if (pw > 38 && ph > 18) {
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 10px sans-serif';
+          ctx.fillText(`${Math.round(p.w)}×${Math.round(p.h)}`, px + 4, py + 13);
+        }
       });
 
-      const colors = ['#2563eb', '#0d9488', '#d97706', '#7c3aed', '#db2777'];
-      flatParts.forEach((p, idx) => {
-        const pw = Math.min(p.w, sheetW - 30);
-        const ph = Math.min(p.h, sheetH - 30);
-        if (curX + pw > sheetW - 15) {
-          curX = 15;
-          curY += rowH + 12;
-          rowH = 0;
-        }
-        if (curY + ph > sheetH - 15) {
-          sheets++;
-          curX = 15;
-          curY = 15;
-          rowH = 0;
-        }
-        if (sheets === 1) {
-          ctx.fillStyle = colors[idx % colors.length] + 'aa';
-          ctx.fillRect(curX * scale, curY * scale, pw * scale, ph * scale);
-          ctx.strokeStyle = '#e2e8f0';
-          ctx.lineWidth = 1;
-          ctx.strokeRect(curX * scale, curY * scale, pw * scale, ph * scale);
-          if (pw * scale > 42 && ph * scale > 18) {
-            ctx.fillStyle = '#ffffff';
-            ctx.font = '10px Inter, sans-serif';
-            ctx.fillText(`${p.w}×${p.h}`, curX * scale + 4, curY * scale + 13);
-          }
-        }
-        usedArea += pw * ph;
-        curX += pw + 12;
-        if (ph > rowH) rowH = ph;
-      });
-
-      const totalSheetArea = sheets * sheetW * sheetH;
-      const wastePct = Math.max(4, Math.min(48, Math.round((1 - usedArea / totalSheetArea) * 100)));
-      document.getElementById('raskroyStats').textContent = `${sheets} list • ${wastePct}% chiqindi`;
+      const pageLbl = document.getElementById('raskroyPageLbl');
+      if (pageLbl) pageLbl.textContent = `List ${layouts.length ? raskroySheetIdx + 1 : 0}/${layouts.length || 1}`;
+      const matBtn = document.getElementById('btnRaskroyMat');
+      if (matBtn) matBtn.textContent = raskroyMatGroup === 'LDSP' ? 'LDSP 16mm' : 'HDF 4mm';
+      const statsEl = document.getElementById('raskroyStats');
+      if (statsEl) {
+        statsEl.textContent = `${raskroyMatGroup}: ${nest.sheets} list • ${nest.wastePct}% chiqindi`;
+      }
     }
-
+    document.getElementById('btnRaskroyPrev')?.addEventListener('click', () => {
+      if (raskroySheetIdx > 0) raskroySheetIdx--;
+      drawRaskroy2D();
+    });
+    document.getElementById('btnRaskroyNext')?.addEventListener('click', () => {
+      raskroySheetIdx++;
+      drawRaskroy2D();
+    });
+    document.getElementById('btnRaskroyMat')?.addEventListener('click', () => {
+      raskroyMatGroup = raskroyMatGroup === 'LDSP' ? 'HDF' : 'LDSP';
+      raskroySheetIdx = 0;
+      drawRaskroy2D();
+    });
     // --- Three.js 3D Engine ---
     let scene, camera, renderer, furnitureGroup;
     let camTheta = 0.65, camPhi = 1.1, camRadius = 4.2;
@@ -1741,6 +1872,11 @@
             });
           });
 
+          // Vertical Dividers (O'rta baka inside kitchen block)
+          for (let dv = 1; dv <= (b.dividers || 0); dv++) {
+            const dx = -bw / 2 + (bw / ((b.dividers || 0) + 1)) * dv;
+            addLocalBox(th, bh - 2 * th, bd - 0.02, dx, 0, 0);
+          }
           // Shelves
           for (let si = 1; si <= (b.shelves || 0); si++) {
             const sy = -bh / 2 + (bh / ((b.shelves || 0) + 1)) * si;
@@ -1818,13 +1954,34 @@
               piv.add(hdl);
               blkGrp.add(piv);
             } else {
-            const dw = bw / b.doors - 0.004;
+            const gluxMm = (b.gluxoy || 0) > 0 ? Math.min((b.w || 600) - 150, Math.max(0, b.gluxoy || 0)) : 0;
+            const gluxW = gluxMm * s;
+            const gluxLeft = (b.gluxoySide === 'left');
+            const doorsZoneW = Math.max(0.1, bw - gluxW);
+            const doorsStartX = gluxLeft ? (-bw / 2 + gluxW) : (-bw / 2);
+            const dw = doorsZoneW / b.doors - 0.004;
             const dH = (b.kind === 'penal_duxovka') ? (bh * 0.34) : (bh - 0.01);
             const doorYPos = (b.kind === 'penal_duxovka') ? (bh / 2 - dH / 2) : 0;
             const maxAngRad = (85 * Math.PI) / 180;
+
+            // Render fixed Gluxoy panel & support divider at corner/end
+            if (gluxW > 0.02) {
+              const gx = gluxLeft ? (-bw / 2 + gluxW / 2) : (bw / 2 - gluxW / 2);
+              const gPanel = new THREE.Mesh(new THREE.BoxGeometry(gluxW - 0.004, dH, th), blkMat);
+              gPanel.userData.kBlockIdx = bIdx;
+              gPanel.position.set(gx, doorYPos, bd / 2 + th / 2 + exp * 0.6);
+              blkGrp.add(gPanel);
+              const gEdge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(gluxW - 0.004, dH, th)), new THREE.LineBasicMaterial({ color: 0x3b82f6 }));
+              gEdge.position.copy(gPanel.position);
+              blkGrp.add(gEdge);
+              // Divider behind gluxoy seam so inner door hinge mounts solidly
+              const seamX = gluxLeft ? (-bw / 2 + gluxW) : (bw / 2 - gluxW);
+              addLocalBox(th, bh - 2 * th, bd - 0.02, seamX, 0, 0);
+            }
+
             for (let di = 0; di < b.doors; di++) {
-              const flip = (di % 2 !== 0);
-              const dcx = -bw / 2 + (di + 0.5) * (bw / b.doors);
+              const flip = (b.doorFlip && typeof b.doorFlip[di] === 'boolean') ? b.doorFlip[di] : (di % 2 !== 0);
+              const dcx = doorsStartX + (di + 0.5) * (doorsZoneW / b.doors);
               const hingeOff = flip ? dw / 2 : -dw / 2;
               const openRot = flip ? maxAngRad : -maxAngRad;
               const piv = new THREE.Group();
@@ -1897,12 +2054,7 @@
         const holeGeo = new THREE.CylinderGeometry(0.014, 0.014, th + 0.014, 12);
         const pinGeo = new THREE.CylinderGeometry(0.009, 0.009, 0.026, 10);
 
-        // Clothes rod (Shtanga) + brackets near top
-        const rodY = -1.1 + H - 0.14;
-        const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, W - 2 * th, 14), metalMat);
-        rod.rotation.z = Math.PI / 2;
-        rod.position.set(0, rodY, 0);
-        furnitureGroup.add(rod);
+        // Shtanga endi alohida erkin funksiya sifatida pastda (sections hisoblangach) chiziladi
 
         const konfirmatMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.7, roughness: 0.25 }); // Gold Konfirmat heads
         const eksentrikMat = new THREE.MeshStandardMaterial({ color: 0xf97316, metalness: 0.6, roughness: 0.3 });  // Orange-copper Eksentrik cams
@@ -1965,6 +2117,35 @@
             sections.push({ left: leftEdge, right: rightEdge, w: rightEdge - leftEdge, cx: (leftEdge + rightEdge) / 2 });
           }
         }
+
+        // Custom Clothes Rods (Shtanga) — free placement (Tepa/Past, Oldi/Orqa, Bo'lim)
+        const rodFlangeGeo = new THREE.CylinderGeometry(0.022, 0.022, 0.012, 14);
+        const maxZOffsetMm = Math.max(40, Math.round(state.d / 2 - 45));
+        (state.rods || []).forEach(r => {
+          const clampedYmm = Math.max(80, Math.min(state.h - 50, Number(r.y) || Math.round(state.h * 0.82)));
+          const clampedZmm = Math.max(-maxZOffsetMm, Math.min(maxZOffsetMm, Number(r.z) || 0));
+          const rodY_m = -1.1 + clampedYmm * s;
+          const rodZ_m = clampedZmm * s;
+          let rodLeft = -W / 2 + th;
+          let rodRight = W / 2 - th;
+          if (typeof r.sec === 'number' && r.sec >= 0 && sections[r.sec]) {
+            rodLeft = sections[r.sec].left;
+            rodRight = sections[r.sec].right;
+          }
+          const rodLen = Math.max(0.08, rodRight - rodLeft);
+          const rodCx = (rodLeft + rodRight) / 2;
+          const rodMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, rodLen, 16), metalMat);
+          rodMesh.rotation.z = Math.PI / 2;
+          rodMesh.position.set(rodCx, rodY_m, rodZ_m);
+          furnitureGroup.add(rodMesh);
+
+          [rodLeft + 0.006, rodRight - 0.006].forEach(fx => {
+            const flange = new THREE.Mesh(rodFlangeGeo, metalMat);
+            flange.rotation.z = Math.PI / 2;
+            flange.position.set(fx, rodY_m, rodZ_m);
+            furnitureGroup.add(flange);
+          });
+        });
 
         // Shelves fitted cleanly inside EACH section (never intersecting O'rta Baka!) + Pins, Konfirmat & Eksentrik
         sections.forEach(sec => {
@@ -2256,6 +2437,109 @@
         dvWrap.classList.add('hidden');
         dvBox.innerHTML = '';
       }
+
+      const rodWrap = document.getElementById('manualRodsWrap');
+      const rodBox = document.getElementById('manualRodsBox');
+      if (rodWrap && rodBox) {
+        const rods = state.rods || [];
+        if (rods.length > 0) {
+          rodWrap.classList.remove('hidden');
+          const secCount = (state.dividers || 0) + 1;
+          const minY = 80;
+          const maxY = Math.max(200, state.h - 50);
+          const maxZ = Math.max(40, Math.round(state.d / 2 - 45));
+          rodBox.innerHTML = rods.map((r, idx) => {
+            const ry = Math.max(minY, Math.min(maxY, Number(r.y) || Math.round(state.h * 0.82)));
+            const rz = Math.max(-maxZ, Math.min(maxZ, Number(r.z) || 0));
+            const curSec = typeof r.sec === 'number' ? r.sec : -1;
+            const secOpts = [`<option value="-1" ${curSec === -1 ? 'selected' : ''}>Butun eni</option>`]
+              .concat(Array.from({ length: secCount }, (_, si) =>
+                `<option value="${si}" ${curSec === si ? 'selected' : ''}>${si + 1}-bo'lim</option>`
+              )).join('');
+            return `
+              <div class="rounded-lg border border-purple-500/30 bg-slate-950/60 p-2 text-[11px] text-slate-300 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <strong class="text-purple-300">🪝 Shtanga #${idx + 1}</strong>
+                  <div class="flex items-center gap-1.5">
+                    <select data-rod-idx="${idx}" class="rod-sec-sel rounded border border-slate-600 bg-slate-900 px-1.5 py-0.5 text-[10px] text-white">${secOpts}</select>
+                    <button data-rod-idx="${idx}" class="rod-del-btn rounded bg-rose-600/30 border border-rose-500/50 px-1.5 py-0.5 text-[10px] text-rose-200 hover:bg-rose-600/50">🗑</button>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between mb-0.5">
+                    <span>Tepa ↕ Past: <strong class="rod-y-lbl text-purple-200">${ry} mm</strong></span>
+                    <span class="flex gap-1">
+                      <button data-rod-idx="${idx}" data-axis="y" data-step="-20" class="rod-nudge rounded bg-slate-800 border border-slate-600 px-1.5 py-0.5 text-[10px] hover:bg-slate-700">⬇ -20</button>
+                      <button data-rod-idx="${idx}" data-axis="y" data-step="20" class="rod-nudge rounded bg-slate-800 border border-slate-600 px-1.5 py-0.5 text-[10px] hover:bg-slate-700">⬆ +20</button>
+                    </span>
+                  </div>
+                  <input type="range" min="${minY}" max="${maxY}" step="10" value="${ry}" data-rod-idx="${idx}" class="rod-y-rng w-full accent-purple-500" />
+                </div>
+                <div>
+                  <div class="flex items-center justify-between mb-0.5">
+                    <span>Orqa ↔ Oldi: <strong class="rod-z-lbl text-purple-200">${rz > 0 ? '+' : ''}${rz} mm</strong></span>
+                    <span class="flex gap-1">
+                      <button data-rod-idx="${idx}" data-axis="z" data-step="-10" class="rod-nudge rounded bg-slate-800 border border-slate-600 px-1.5 py-0.5 text-[10px] hover:bg-slate-700">⬅ -10</button>
+                      <button data-rod-idx="${idx}" data-axis="z" data-step="10" class="rod-nudge rounded bg-slate-800 border border-slate-600 px-1.5 py-0.5 text-[10px] hover:bg-slate-700">➡ +10</button>
+                    </span>
+                  </div>
+                  <input type="range" min="${-maxZ}" max="${maxZ}" step="5" value="${rz}" data-rod-idx="${idx}" class="rod-z-rng w-full accent-purple-400" />
+                </div>
+              </div>`;
+          }).join('');
+
+          rodBox.querySelectorAll('.rod-y-rng').forEach(inp => {
+            inp.addEventListener('input', e => {
+              const idx = parseInt(e.target.dataset.rodIdx, 10);
+              state.rods[idx].y = parseInt(e.target.value, 10);
+              e.target.closest('div').querySelector('.rod-y-lbl').textContent = `${state.rods[idx].y} mm`;
+              rebuild3D();
+            });
+          });
+          rodBox.querySelectorAll('.rod-z-rng').forEach(inp => {
+            inp.addEventListener('input', e => {
+              const idx = parseInt(e.target.dataset.rodIdx, 10);
+              const val = parseInt(e.target.value, 10);
+              state.rods[idx].z = val;
+              e.target.closest('div').querySelector('.rod-z-lbl').textContent = `${val > 0 ? '+' : ''}${val} mm`;
+              rebuild3D();
+            });
+          });
+          rodBox.querySelectorAll('.rod-sec-sel').forEach(sel => {
+            sel.addEventListener('change', e => {
+              const idx = parseInt(e.target.dataset.rodIdx, 10);
+              state.rods[idx].sec = parseInt(e.target.value, 10);
+              rebuild3D();
+            });
+          });
+          rodBox.querySelectorAll('.rod-nudge').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const idx = parseInt(btn.dataset.rodIdx, 10);
+              const axis = btn.dataset.axis;
+              const step = parseInt(btn.dataset.step, 10);
+              if (axis === 'y') {
+                state.rods[idx].y = Math.max(minY, Math.min(maxY, (Number(state.rods[idx].y) || 0) + step));
+              } else {
+                state.rods[idx].z = Math.max(-maxZ, Math.min(maxZ, (Number(state.rods[idx].z) || 0) + step));
+              }
+              renderManualControls();
+              rebuild3D();
+            });
+          });
+          rodBox.querySelectorAll('.rod-del-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const idx = parseInt(btn.dataset.rodIdx, 10);
+              state.rods.splice(idx, 1);
+              renderManualControls();
+              rebuild3D();
+              showToast('Shtanga olib tashlandi!');
+            });
+          });
+        } else {
+          rodWrap.classList.add('hidden');
+          rodBox.innerHTML = '';
+        }
+      }
     }
 
     document.getElementById('rngDrawerH').addEventListener('input', e => {
@@ -2273,6 +2557,7 @@
       state.manualDoorAngles = [];
       state.dividers = 0;
       state.manualDividersX = [];
+      state.rods = [];
       state.shelfWidthPct = 100;
       state.drawerWidthPct = 100;
       state.doorHeightPct = 100;
@@ -2314,6 +2599,22 @@
       refreshAll();
       showToast(`O'rta baka qo'shildi (jami: ${state.dividers} ta)!`);
     });
+
+    function addNewRod() {
+      if (!state.rods) state.rods = [];
+      if (state.rods.length >= 6) {
+        showToast("Ko'pi bilan 6 ta shtanga qo'shish mumkin!", true);
+        return;
+      }
+      const defY = Math.max(200, Math.min(state.h - 120, Math.round(state.h * 0.80 - state.rods.length * 140)));
+      const defSec = state.dividers > 0 ? Math.min(state.dividers, state.rods.length % (state.dividers + 1)) : -1;
+      state.rods.push({ y: defY, z: 0, sec: defSec });
+      renderManualControls();
+      rebuild3D();
+      showToast(`Shtanga #${state.rods.length} qo'shildi! Tepaga/pastga va oldinga/orqaga suring.`);
+    }
+    document.getElementById('btnAddRodQuick').addEventListener('click', addNewRod);
+    document.getElementById('btnAddRodPanel').addEventListener('click', addNewRod);
 
     document.getElementById('rngShelfW').addEventListener('input', e => {
       state.shelfWidthPct = parseInt(e.target.value, 10);
@@ -2505,11 +2806,16 @@
             </div>
           </div>
           <div class="grid grid-cols-5 gap-1.5 text-[10px]">
-            <div><label class="text-slate-400">Eni (mm)</label><input type="number" step="10" min="150" max="2000" value="${b.w}" data-kidx="${idx}" data-field="w" class="k-inp mt-0.5 w-full rounded border border-slate-600 bg-slate-950 px-1.5 py-1 text-white" /></div>
+            <div><label class="text-slate-400">Eni (mm)</label><input type="number" step="10" min="150" max="2400" value="${b.w}" data-kidx="${idx}" data-field="w" class="k-inp mt-0.5 w-full rounded border border-slate-600 bg-slate-950 px-1.5 py-1 text-white" /></div>
             <div><label class="text-slate-400">Bal (mm)</label><input type="number" step="10" min="200" max="2600" value="${b.h}" data-kidx="${idx}" data-field="h" class="k-inp mt-0.5 w-full rounded border border-slate-600 bg-slate-950 px-1.5 py-1 text-white" /></div>
             <div><label class="text-slate-400">Chuq (mm)</label><input type="number" step="10" min="200" max="900" value="${b.d}" data-kidx="${idx}" data-field="d" class="k-inp mt-0.5 w-full rounded border border-slate-600 bg-slate-950 px-1.5 py-1 text-white" /></div>
             <div><label class="text-slate-400">Eshik</label><input type="number" step="1" min="0" max="4" value="${b.doors}" data-kidx="${idx}" data-field="doors" class="k-inp mt-0.5 w-full rounded border border-slate-600 bg-slate-950 px-1.5 py-1 text-white" /></div>
             <div><label class="text-slate-400">Polka</label><input type="number" step="1" min="0" max="8" value="${b.shelves}" data-kidx="${idx}" data-field="shelves" class="k-inp mt-0.5 w-full rounded border border-slate-600 bg-slate-950 px-1.5 py-1 text-white" /></div>
+          </div>
+          <div class="mt-1.5 grid grid-cols-3 gap-1.5 text-[10px]">
+            <div><label class="text-blue-300">Gluxoy (mm)</label><input type="number" step="10" min="0" max="1200" value="${b.gluxoy || 0}" data-kidx="${idx}" data-field="gluxoy" class="k-inp mt-0.5 w-full rounded border border-blue-500/40 bg-slate-950 px-1.5 py-1 text-white" /></div>
+            <div><label class="text-emerald-300">Eshik eni (mm)</label><input type="number" step="10" min="150" max="900" value="${b.doors > 0 ? Math.round(Math.max(100, b.w - (b.gluxoy || 0)) / b.doors) : 0}" data-kidx="${idx}" data-field="doorW" class="k-inp mt-0.5 w-full rounded border border-emerald-500/40 bg-slate-950 px-1.5 py-1 text-white" /></div>
+            <div><label class="text-slate-400">Gluxoy tomoni</label><button data-kidx="${idx}" class="k-glux-side mt-0.5 w-full rounded border border-slate-600 bg-slate-800 px-1.5 py-1 text-white hover:bg-slate-700">${b.gluxoySide === 'left' ? '⬅ Chapda' : '➡ Oxirida (O‘ng)'}</button></div>
           </div>
         </div>
       `).join('');
@@ -2518,14 +2824,42 @@
         inp.addEventListener('change', e => {
           const idx = parseInt(e.target.dataset.kidx, 10);
           const field = e.target.dataset.field;
-          state.kitchenBlocks[idx][field] = Math.max(0, parseInt(e.target.value, 10) || 0);
+          const val = Math.max(0, parseInt(e.target.value, 10) || 0);
+          const blk = state.kitchenBlocks[idx];
+          if (field === 'doorW') {
+            const dCnt = Math.max(1, blk.doors || 1);
+            blk.w = (blk.gluxoy || 0) + val * dCnt;
+          } else if (field === 'gluxoy') {
+            blk.gluxoy = val;
+            if (blk.w < val + Math.max(1, blk.doors || 1) * 200) {
+              blk.w = val + Math.max(1, blk.doors || 1) * 300;
+            }
+          } else {
+            blk[field] = val;
+          }
+          renderKitchenBlocks();
+          computeModel(); renderAnalysisAndCost(); rebuild3D();
+        });
+      });
+      list.querySelectorAll('.k-glux-side').forEach(btn => {
+        btn.addEventListener('click', e => {
+          const idx = parseInt(e.target.dataset.kidx, 10);
+          const blk = state.kitchenBlocks[idx];
+          blk.gluxoySide = (blk.gluxoySide === 'left') ? 'right' : 'left';
+          renderKitchenBlocks();
           computeModel(); renderAnalysisAndCost(); rebuild3D();
         });
       });
       list.querySelectorAll('.k-corner-btn').forEach(btn => {
         btn.addEventListener('click', e => {
           const idx = parseInt(e.target.dataset.kidx, 10);
-          state.kitchenBlocks[idx].corner = !state.kitchenBlocks[idx].corner;
+          const blk = state.kitchenBlocks[idx];
+          blk.corner = !blk.corner;
+          if (blk.corner) {
+            blk.doors = 2;
+            if (!(blk.gluxoy > 0)) blk.gluxoy = Math.min(600, Math.max(300, Math.round((blk.w || 900) * 0.35)));
+            if (!blk.gluxoySide) blk.gluxoySide = 'right';
+          }
           renderKitchenBlocks();
           computeModel(); renderAnalysisAndCost(); rebuild3D();
         });
@@ -2594,6 +2928,7 @@
         const panel = document.getElementById(`tab-${target}`);
         panel.classList.remove('hidden');
         if (target === 'raskroy') drawRaskroy2D();
+        if (target === 'prisadka') updateBazisUI(true);
         if (window.innerWidth < 1024) {
           panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -2750,6 +3085,35 @@
       showToast('To‘qnashuv xatoligi yechimi qo‘llanildi!');
     }
     function applyNamedSolution(sol) {
+      if (sol.startsWith('k_add_divider_')) {
+        const bIdx = parseInt(sol.replace('k_add_divider_', ''), 10);
+        const b = state.kitchenBlocks[bIdx];
+        if (b) {
+          const targetDoors = Math.max(b.doors || 2, Math.ceil((b.w || 600) / 550));
+          b.doors = targetDoors;
+          b.dividers = Math.max((b.dividers || 0) + 1, targetDoors - 1);
+          b.doorFlip = Array.from({ length: b.doors }, (_, idx) => idx % 2 !== 0);
+          showToast(`#${bIdx + 1} ${b.name} ga ${b.dividers} ta O‘rta baka va ${b.doors} ta eshik qo‘shildi!`);
+        }
+        refreshAll();
+        return;
+      }
+      if (sol.startsWith('k_flip_hinges_')) {
+        const bIdx = parseInt(sol.replace('k_flip_hinges_', ''), 10);
+        const b = state.kitchenBlocks[bIdx];
+        if (b) {
+          if ((b.w || 600) / Math.max(1, b.doors || 1) > 650) {
+            b.doors = Math.ceil((b.w || 600) / 550);
+          }
+          if (b.doors > 2 && !(b.dividers > 0)) {
+            b.dividers = b.doors - 1;
+          }
+          b.doorFlip = Array.from({ length: b.doors }, (_, idx) => idx === b.doors - 1 ? true : (idx % 2 !== 0));
+          showToast(`#${bIdx + 1} ${b.name} petlya tomonlari va O‘rta baka moslandi!`);
+        }
+        refreshAll();
+        return;
+      }
       if (sol === 'add_dividers_for_doors') {
         state.dividers = Math.max(1, Math.min(3, state.doors - 1));
         state.manualDividersX = [];
@@ -2761,8 +3125,37 @@
         document.getElementById('inpDoors').value = 2;
         showToast('2 eshikli (yon devorga qotirilgan) holatga o‘tkazildi!');
       } else if (sol === 'flip_outer_doors') {
-        state.manualDoorFlip = state.manualDoorFlip.map((_, idx) => idx === state.doors - 1);
-        showToast('Eshik petlya tomonlari tayanch devorlarga moslandi!');
+        const innerW = Math.max(200, state.w - 32);
+        const doorsN = Math.max(1, state.doors || 1);
+        const doorW = innerW / doorsN;
+        let divXs = [];
+        if (state.dividers > 0) {
+          divXs = (state.manualDividersX && state.manualDividersX.length === state.dividers)
+            ? [...state.manualDividersX]
+            : Array.from({ length: state.dividers }, (_, k) => Math.round((innerW / (state.dividers + 1)) * (k + 1)));
+        }
+        const hasSupport = (xPos) => [0, innerW, ...divXs].some(sx => Math.abs(sx - xPos) <= 32);
+        const newFlip = [];
+        for (let i = 0; i < doorsN; i++) {
+          const lx = i * doorW;
+          const rx = (i + 1) * doorW;
+          const supL = hasSupport(lx);
+          const supR = hasSupport(rx);
+          if (supL && !supR) newFlip.push(false);
+          else if (supR && !supL) newFlip.push(true);
+          else if (supL && supR) newFlip.push(i % 2 !== 0);
+          else {
+            // O'rta eshikda tayanch yo'q — mos chegaraga O'rta baka qo'shib petlyani ulaymiz
+            const targetX = Math.round(i % 2 === 0 ? lx : rx);
+            if (!hasSupport(targetX)) divXs.push(targetX);
+            newFlip.push(i % 2 !== 0);
+          }
+        }
+        divXs.sort((a, b) => a - b);
+        state.dividers = divXs.length;
+        state.manualDividersX = divXs;
+        state.manualDoorFlip = newFlip;
+        showToast('Eshik petlya tomonlari tayanch devor va O‘rta bakaga moslandi!');
       } else if (sol === 'full_shelf_w') {
         state.shelfWidthPct = 100;
         document.getElementById('rngShelfW').value = 100;
@@ -2835,7 +3228,492 @@
       showToast('CHPU (CNC) DXF fayl eksport qilindi!');
     });
 
-    document.getElementById('btnPrintKP').addEventListener('click', () => {
+    // --- BAZIS-Mebelshik API (.js), Sheet Nesting & Syntax Linter ---
+    function calculate_sheet_nesting(partsList, sheetW = 2800, sheetH = 2070, kerf = 4, grainLock = false) {
+      const items = [];
+      (partsList || []).forEach(p => {
+        const qty = Math.max(1, parseInt(p.qty || 1, 10));
+        const pw = Math.round(Number(p.w) || 0);
+        const ph = Math.round(Number(p.h) || 0);
+        if (pw <= 0 || ph <= 0) return;
+        for (let i = 0; i < qty; i++) {
+          items.push({ name: p.name || 'Detal', w: pw, h: ph });
+        }
+      });
+      // Sort descending by area then longest side
+      items.sort((a, b) => (b.w * b.h) - (a.w * a.h) || Math.max(b.w, b.h) - Math.max(a.w, a.h));
+
+      const sheets = [];
+      let totalPartArea = 0;
+      const oversized = [];
+
+      function tryPlaceOnSheet(sh, iw, ih) {
+        const orientations = grainLock ? [[iw, ih]] : [[iw, ih], [ih, iw]];
+        let bestIdx = -1, bestScore = Infinity, bestRW = 0, bestRH = 0;
+        for (let fi = 0; fi < sh.free.length; fi++) {
+          const fr = sh.free[fi];
+          for (const [rw, rh] of orientations) {
+            if (rw <= fr.w && rh <= fr.h) {
+              const shortSide = Math.min(fr.w - rw, fr.h - rh);
+              if (shortSide < bestScore) {
+                bestScore = shortSide;
+                bestIdx = fi;
+                bestRW = rw;
+                bestRH = rh;
+              }
+            }
+          }
+        }
+        if (bestIdx === -1) return false;
+        const fr = sh.free.splice(bestIdx, 1)[0];
+        sh.placed.push({ name: '', x: fr.x, y: fr.y, w: bestRW, h: bestRH });
+        // Guillotine split (longer leftover axis)
+        const remW = fr.w - bestRW - kerf;
+        const remH = fr.h - bestRH - kerf;
+        if (remW > remH) {
+          if (remW > 0) sh.free.push({ x: fr.x + bestRW + kerf, y: fr.y, w: remW, h: fr.h });
+          if (remH > 0) sh.free.push({ x: fr.x, y: fr.y + bestRH + kerf, w: bestRW, h: remH });
+        } else {
+          if (remH > 0) sh.free.push({ x: fr.x, y: fr.y + bestRH + kerf, w: fr.w, h: remH });
+          if (remW > 0) sh.free.push({ x: fr.x + bestRW + kerf, y: fr.y, w: remW, h: bestRH });
+        }
+        return true;
+      }
+
+      items.forEach(item => {
+        const iw = item.w, ih = item.h;
+        const fits = grainLock ? (iw <= sheetW && ih <= sheetH) : ((iw <= sheetW && ih <= sheetH) || (ih <= sheetW && iw <= sheetH));
+        if (!fits) {
+          oversized.push(`${item.name} (${iw}×${ih}mm)`);
+          return;
+        }
+        totalPartArea += iw * ih;
+        let placed = false;
+        for (const sh of sheets) {
+          if (tryPlaceOnSheet(sh, iw, ih)) {
+            sh.placed[sh.placed.length - 1].name = item.name;
+            placed = true;
+            break;
+          }
+        }
+        if (!placed) {
+          const sh = { free: [{ x: 0, y: 0, w: sheetW, h: sheetH }], placed: [] };
+          tryPlaceOnSheet(sh, iw, ih);
+          if (sh.placed.length) sh.placed[0].name = item.name;
+          sheets.push(sh);
+        }
+      });
+
+      const sheetCount = Math.max(1, sheets.length);
+      const totalSheetArea = sheetCount * sheetW * sheetH;
+      const wastePct = totalSheetArea > 0 ? Math.max(0, Number(((1 - totalPartArea / totalSheetArea) * 100).toFixed(1))) : 0;
+      return {
+        algo: 'guillotine_bssf',
+        sheetW,
+        sheetH,
+        sheets: sheetCount,
+        placedCount: items.length - oversized.length,
+        totalParts: items.length,
+        usedAreaM2: Number((totalPartArea / 1e6).toFixed(2)),
+        wastePct,
+        oversized,
+        sheetLayouts: sheets.map(sh => sh.placed)
+      };
+    }
+    function validate_bazis_syntax(jsCode) {
+      const errors = [];
+      const warnings = [];
+      if (!jsCode || !jsCode.trim()) {
+        return { ok: false, errors: ['Kod bo‘sh.'], warnings: [] };
+      }
+      if (!/Undo\.RecursiveChanging\s*\(\s*Model\s*\)/.test(jsCode)) {
+        errors.push('Undo.RecursiveChanging(Model) topilmadi (Ctrl+Z uchun shart).');
+      }
+      if (!/AddPanel\s*\(/.test(jsCode)) {
+        errors.push('AddPanel(Eni, Boyi) chaqiruvi topilmadi.');
+      }
+      if (!/SetMaterial\s*\(/.test(jsCode)) {
+        warnings.push('SetMaterial() biriktirilmagan.');
+      }
+      if (!/Position(\.[xyz])?\s*=|Rotate/.test(jsCode)) {
+        warnings.push('Position / Rotate koordinatalari topilmadi.');
+      }
+      if (!/Action\.Commit\s*\(\s*\)/.test(jsCode)) {
+        errors.push('Action.Commit() kod oxirida topilmadi.');
+      }
+      // Check AddPanel numeric args > 0
+      const panelCalls = [...jsCode.matchAll(/AddPanel\s*\(\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\)/g)];
+      panelCalls.forEach(m => {
+        const pw = parseFloat(m[1]), ph = parseFloat(m[2]);
+        if (!(pw > 0 && ph > 0)) {
+          errors.push(`Noto‘g‘ri panel o‘lchami: AddPanel(${m[1]}, ${m[2]})`);
+        }
+      });
+      // Balanced braces and parens
+      const openCurly = (jsCode.match(/\{/g) || []).length;
+      const closeCurly = (jsCode.match(/\}/g) || []).length;
+      if (openCurly !== closeCurly) errors.push(`Qavslar mos emas: {=${openCurly}, }=${closeCurly}`);
+      const openParen = (jsCode.match(/\(/g) || []).length;
+      const closeParen = (jsCode.match(/\)/g) || []).length;
+      if (openParen !== closeParen) errors.push(`Qavslar mos emas: (=${openParen}, )=${closeParen}`);
+
+      const blockCount = (jsCode.match(/AddBlock\s*\(/g) || []).length;
+      const cncCount = (jsCode.match(/(AddFastener|MakeCut|AddHole)\s*\(/g) || []).length;
+      return { ok: errors.length === 0, errors, warnings, panelCount: panelCalls.length, blockCount, cncCount };
+    }
+
+    function export_to_js_file(filename, jsCode) {
+      const safeName = filename.endsWith('.js') ? filename : filename + '.js';
+      downloadText(safeName, jsCode, 'application/javascript;charset=utf-8');
+      showToast(`✅ ${safeName} yuklandi! Uni Documents\\Bazis\\Scripts\\ papkasiga tashlang.`);
+    }
+
+    function generateBazisScript() {
+      const mat = state.materials.find(m => m.id === state.materialId) || state.materials[0];
+      const th = Math.max(10, mat.thickness || 16);
+      const matName = (mat.name || 'LDSP 16mm').replace(/'/g, "");
+      const edgeComp = parseFloat(document.getElementById('bazisEdgeComp')?.value || '2') || 0;
+      const hdfMode = document.getElementById('bazisHdfMode')?.value || 'groove';
+      const kupeMode = !!document.getElementById('bazisKupeMode')?.checked;
+      const includeCNC = document.getElementById('bazisIncludeCNC')?.checked !== false;
+      const grainLock = !!document.getElementById('bazisGrainLock')?.checked;
+      const facadeGap = 2; // 1.5 - 2 mm zazor har tomondan
+      const runnerGapSide = 12.7; // teleskopik yo'naltiruvchi (25.4 mm jami)
+      const hdfThick = 4;
+
+      const lines = [
+        `// MebelCraft AI Agent — BAZIS-Mebelshik JavaScript API Skripti`,
+        `// Rejim: ${state.type.toUpperCase()}${kupeMode ? ' (KUPE)' : ''} | LDSP ${th}mm | HDF ${hdfThick}mm (${hdfMode === 'groove' ? 'paz 10mm' : 'ustidan'})`,
+        `// Kromka kompensatsiya: ${edgeComp}mm/tomon | Tolalar yo'nalishi (grainLock): ${grainLock ? 'YOQILGAN' : "O'CHIRILGAN"}`,
+        `// Zazorlar: fasad ${facadeGap}mm | teleskopik rels ${runnerGapSide}mm/tomon (${(runnerGapSide * 2).toFixed(1)}mm jami)`,
+        `Undo.RecursiveChanging(Model);`,
+        ``,
+        `var matLDSP = '${matName}';`,
+        `var matHDF = 'HDF 4mm (Orqa devor)';`,
+        `var T = ${th};`,
+      ];
+
+      if (state.type === 'kuxnya' && state.kitchenBlocks && state.kitchenBlocks.length > 0) {
+        let curX = 0;
+        let topCurX = 0;
+        state.kitchenBlocks.forEach((b, bIdx) => {
+          const bw = Math.round(b.w || 600);
+          const bh = Math.round(b.h || 850);
+          const bd = Math.round(b.d || 600);
+          const innerBW = Math.max(100, bw - 2 * th);
+          const bx = (b.zone === 'orta' || b.zone === 'tepa') ? topCurX : curX;
+          const by = b.zone === 'pas' ? 100 : (b.zone === 'orta' ? 1500 : (b.zone === 'tepa' ? 2100 : 0));
+          const varPfx = `blk${bIdx + 1}`;
+          const bName = (b.name || `BLOK_${bIdx + 1}`).replace(/'/g, "");
+          lines.push(``);
+          lines.push(`// === #${bIdx + 1} ${bName} (${bw}x${bh}x${bd}mm) ===`);
+          lines.push(`var ${varPfx} = AddBlock('${bName}');`);
+          lines.push(`var ${varPfx}_L = AddPanel(${Math.max(50, bd - edgeComp)}, ${Math.max(50, bh - edgeComp)}); ${varPfx}_L.Name = '${bName} Chap yon'; ${varPfx}_L.SetMaterial(matLDSP); ${varPfx}_L.RotateY(90); ${varPfx}_L.Position.x = ${bx}; ${varPfx}_L.Position.y = ${by}; ${varPfx}_L.Position.z = 0;`);
+          lines.push(`var ${varPfx}_R = AddPanel(${Math.max(50, bd - edgeComp)}, ${Math.max(50, bh - edgeComp)}); ${varPfx}_R.Name = '${bName} Ong yon'; ${varPfx}_R.SetMaterial(matLDSP); ${varPfx}_R.RotateY(90); ${varPfx}_R.Position.x = ${bx + bw - th}; ${varPfx}_R.Position.y = ${by}; ${varPfx}_R.Position.z = 0;`);
+          lines.push(`var ${varPfx}_B = AddPanel(${Math.max(50, innerBW - edgeComp)}, ${Math.max(50, bd - edgeComp)}); ${varPfx}_B.Name = '${bName} Tub'; ${varPfx}_B.SetMaterial(matLDSP); ${varPfx}_B.RotateX(90); ${varPfx}_B.Position.x = ${bx + th}; ${varPfx}_B.Position.y = ${by}; ${varPfx}_B.Position.z = 0;`);
+          lines.push(`var ${varPfx}_T = AddPanel(${Math.max(50, innerBW - edgeComp)}, ${Math.max(50, bd - edgeComp)}); ${varPfx}_T.Name = '${bName} Qopqoq'; ${varPfx}_T.SetMaterial(matLDSP); ${varPfx}_T.RotateX(90); ${varPfx}_T.Position.x = ${bx + th}; ${varPfx}_T.Position.y = ${by + bh - th}; ${varPfx}_T.Position.z = 0;`);
+          const hdfW = hdfMode === 'groove' ? (innerBW + 20) : (bw - 4);
+          const hdfH = hdfMode === 'groove' ? (bh - 2 * th + 20) : (bh - 4);
+          lines.push(`var ${varPfx}_HDF = AddPanel(${Math.max(50, hdfW)}, ${Math.max(50, hdfH)}); ${varPfx}_HDF.Name = '${bName} HDF 4mm'; ${varPfx}_HDF.SetMaterial(matHDF); ${varPfx}_HDF.Position.x = ${bx + (hdfMode === 'groove' ? th - 10 : 2)}; ${varPfx}_HDF.Position.y = ${by + (hdfMode === 'groove' ? th - 10 : 2)}; ${varPfx}_HDF.Position.z = ${hdfMode === 'groove' ? 16 : -4};`);
+          if (includeCNC && hdfMode === 'groove') {
+            lines.push(`MakeCut(${varPfx}_L, 'Paz HDF 4x10mm', 16, 10, 4);`);
+            lines.push(`MakeCut(${varPfx}_R, 'Paz HDF 4x10mm', 16, 10, 4);`);
+          }
+          if ((b.dividers || 0) > 0) {
+            for (let dv = 1; dv <= b.dividers; dv++) {
+              const dx = Math.round(bx + (bw / (b.dividers + 1)) * dv);
+              lines.push(`var ${varPfx}_DV${dv} = AddPanel(${Math.max(50, bd - 20 - edgeComp)}, ${Math.max(50, bh - 2 * th)}); ${varPfx}_DV${dv}.Name = '${bName} Orta baka #${dv}'; ${varPfx}_DV${dv}.SetMaterial(matLDSP); ${varPfx}_DV${dv}.RotateY(90); ${varPfx}_DV${dv}.Position.x = ${dx}; ${varPfx}_DV${dv}.Position.y = ${by + th}; ${varPfx}_DV${dv}.Position.z = 0;`);
+            }
+          }
+          if ((b.gluxoy || 0) > 0) {
+            const gW = Math.round(b.gluxoy);
+            const gX = b.gluxoySide === 'left' ? bx : (bx + bw - gW);
+            lines.push(`var ${varPfx}_GLX = AddPanel(${Math.max(50, gW - 2 - edgeComp)}, ${Math.max(50, bh - 4 - edgeComp)}); ${varPfx}_GLX.Name = '${bName} Gluxoy'; ${varPfx}_GLX.SetMaterial(matLDSP); ${varPfx}_GLX.Position.x = ${gX}; ${varPfx}_GLX.Position.y = ${by + 2}; ${varPfx}_GLX.Position.z = ${bd};`);
+          }
+          if ((b.doors || 0) > 0) {
+            const usableW = Math.max(100, bw - (b.gluxoy || 0));
+            const doorStart = b.gluxoySide === 'left' ? (bx + (b.gluxoy || 0)) : bx;
+            const dw = Math.max(100, Math.round((usableW / b.doors) - 2 * facadeGap - 2 * edgeComp));
+            const dh = Math.max(150, Math.round(bh - 2 * facadeGap - 2 * edgeComp));
+            for (let di = 0; di < b.doors; di++) {
+              const dx = Math.round(doorStart + di * (usableW / b.doors) + facadeGap);
+              lines.push(`var ${varPfx}_D${di + 1} = AddPanel(${dw}, ${dh}); ${varPfx}_D${di + 1}.Name = '${bName} Eshik #${di + 1}'; ${varPfx}_D${di + 1}.SetMaterial(matLDSP); ${varPfx}_D${di + 1}.Position.x = ${dx}; ${varPfx}_D${di + 1}.Position.y = ${by + facadeGap}; ${varPfx}_D${di + 1}.Position.z = ${bd};`);
+              if (includeCNC) {
+                lines.push(`AddFastener('Petlya D35 (chashka 22mm)', ${dx + 22}, ${by + 95}, ${bd});`);
+                lines.push(`AddFastener('Petlya D35 (chashka 22mm)', ${dx + 22}, ${by + Math.max(120, bh - 95)}, ${bd});`);
+              }
+            }
+          }
+          if (b.zone === 'pas' || b.zone === 'penal') curX += bw;
+          else topCurX += bw;
+        });
+        if (curX > 0) {
+          lines.push(``);
+          lines.push(`// Umumiy stoleshnitsa 38mm`);
+          lines.push(`var stol = AddPanel(${curX}, 600); stol.Name = 'STOLESHNITSA 38mm'; stol.SetMaterial('Stoleshnitsa 38mm'); stol.RotateX(90); stol.Position.x = 0; stol.Position.y = 950; stol.Position.z = 0;`);
+        }
+        lines.push(``);
+        lines.push(`Action.Commit();`);
+        return lines.join('\n');
+      }
+
+      // Standard Shkaf / Kupe / Spalniy
+      const W = Math.round(state.w || 900);
+      const H = Math.round(state.h || 2100);
+      const D = Math.round(state.d || 550);
+      const innerW = Math.max(100, W - 2 * th);
+      const hdfW = hdfMode === 'groove' ? (innerW + 20) : (W - 4);
+      const hdfH = hdfMode === 'groove' ? (H - 2 * th + 20) : (H - 4);
+
+      lines.push(`var W = ${W}, H = ${H}, D = ${D};`);
+      lines.push(``);
+      lines.push(`// 1. Chap va o'ng yon devorlar`);
+      lines.push(`var leftSide = AddPanel(${Math.max(50, D - edgeComp)}, ${Math.max(50, H - edgeComp)});`);
+      lines.push(`leftSide.Name = 'Chap yon devor'; leftSide.SetMaterial(matLDSP); leftSide.RotateY(90);`);
+      lines.push(`leftSide.Position.x = 0; leftSide.Position.y = 0; leftSide.Position.z = 0;`);
+      lines.push(`var rightSide = AddPanel(${Math.max(50, D - edgeComp)}, ${Math.max(50, H - edgeComp)});`);
+      lines.push(`rightSide.Name = 'Ong yon devor'; rightSide.SetMaterial(matLDSP); rightSide.RotateY(90);`);
+      lines.push(`rightSide.Position.x = W - T; rightSide.Position.y = 0; rightSide.Position.z = 0;`);
+      lines.push(``);
+      lines.push(`// 2. Tub va Qopqoq`);
+      lines.push(`var bottomPanel = AddPanel(${Math.max(50, innerW - edgeComp)}, ${Math.max(50, D - edgeComp)});`);
+      lines.push(`bottomPanel.Name = 'Tub'; bottomPanel.SetMaterial(matLDSP); bottomPanel.RotateX(90);`);
+      lines.push(`bottomPanel.Position.x = T; bottomPanel.Position.y = 0; bottomPanel.Position.z = 0;`);
+      lines.push(`var topPanel = AddPanel(${Math.max(50, innerW - edgeComp)}, ${Math.max(50, D - edgeComp)});`);
+      lines.push(`topPanel.Name = 'Qopqoq'; topPanel.SetMaterial(matLDSP); topPanel.RotateX(90);`);
+      lines.push(`topPanel.Position.x = T; topPanel.Position.y = H - T; topPanel.Position.z = 0;`);
+      lines.push(``);
+      lines.push(`// 3. Orqa devor (HDF 4mm)`);
+      lines.push(`var backHDF = AddPanel(${Math.max(50, hdfW)}, ${Math.max(50, hdfH)});`);
+      lines.push(`backHDF.Name = 'Orqa devor HDF 4mm'; backHDF.SetMaterial(matHDF);`);
+      lines.push(`backHDF.Position.x = ${hdfMode === 'groove' ? 'T - 10' : '2'}; backHDF.Position.y = ${hdfMode === 'groove' ? 'T - 10' : '2'}; backHDF.Position.z = ${hdfMode === 'groove' ? '16' : '-4'};`);
+
+      if (includeCNC) {
+        if (hdfMode === 'groove') {
+          lines.push(`MakeCut(leftSide, 'Paz HDF 4x10mm', 16, 10, 4);`);
+          lines.push(`MakeCut(rightSide, 'Paz HDF 4x10mm', 16, 10, 4);`);
+        }
+        lines.push(`AddFastener('Minifix D15', 37, 16, 0);`);
+        lines.push(`AddFastener('Minifix D15', ${Math.max(40, D - 37)}, 16, 0);`);
+        lines.push(`AddFastener('Konfirmat D8', 37, ${H - 16}, 0);`);
+      }
+
+      if ((state.dividers || 0) > 0) {
+        const divXs = (state.manualDividersX && state.manualDividersX.length === state.dividers)
+          ? state.manualDividersX
+          : Array.from({ length: state.dividers }, (_, k) => Math.round((innerW / (state.dividers + 1)) * (k + 1)));
+        divXs.forEach((dx, idx) => {
+          lines.push(`var div${idx + 1} = AddPanel(${Math.max(50, D - 20 - edgeComp)}, ${Math.max(50, H - 2 * th)}); div${idx + 1}.Name = 'Orta baka #${idx + 1}'; div${idx + 1}.SetMaterial(matLDSP); div${idx + 1}.RotateY(90); div${idx + 1}.Position.x = ${Math.round(th + dx)}; div${idx + 1}.Position.y = T; div${idx + 1}.Position.z = 0;`);
+        });
+      }
+
+      const sCount = Math.max(0, state.shelves || 0);
+      const shelfCutW = Math.max(50, Math.round(innerW * ((state.shelfWidthPct || 100) / 100) - edgeComp));
+      const shelfCutD = Math.max(50, Math.round(D - (kupeMode ? 100 : 30) - edgeComp));
+      for (let si = 0; si < sCount; si++) {
+        const sy = (state.manualShelvesY && state.manualShelvesY[si] !== undefined)
+          ? Math.round(state.manualShelvesY[si])
+          : Math.round((H / (sCount + 1)) * (si + 1));
+        lines.push(`var shelf${si + 1} = AddPanel(${shelfCutW}, ${shelfCutD}); shelf${si + 1}.Name = 'Polka #${si + 1}'; shelf${si + 1}.SetMaterial(matLDSP); shelf${si + 1}.RotateX(90); shelf${si + 1}.Position.x = T; shelf${si + 1}.Position.y = ${sy}; shelf${si + 1}.Position.z = 0;`);
+      }
+
+      const drCount = Math.max(0, state.drawers || 0);
+      if (drCount > 0) {
+        const drBoxW = Math.max(100, Math.round(innerW - 2 * runnerGapSide - 2 * th));
+        const drBoxH = Math.max(60, Math.round((state.drawerHeight || 180) - 30));
+        const drBoxD = Math.max(150, Math.round(D - (kupeMode ? 120 : 50)));
+        for (let di = 0; di < drCount; di++) {
+          const dy = Math.round((state.drawerBaseY || 40) + di * ((state.drawerHeight || 180) + 10));
+          const dx0 = Math.round(th + runnerGapSide);
+          const dz0 = D - drBoxD;
+          lines.push(`var drFront${di + 1} = AddPanel(${drBoxW}, ${drBoxH}); drFront${di + 1}.Name = 'Tortma oldi #${di + 1}'; drFront${di + 1}.SetMaterial(matLDSP); drFront${di + 1}.Position.x = ${dx0 + th}; drFront${di + 1}.Position.y = ${dy}; drFront${di + 1}.Position.z = ${D - 20};`);
+          lines.push(`var drBack${di + 1} = AddPanel(${drBoxW}, ${drBoxH}); drBack${di + 1}.Name = 'Tortma orqasi #${di + 1}'; drBack${di + 1}.SetMaterial(matLDSP); drBack${di + 1}.Position.x = ${dx0 + th}; drBack${di + 1}.Position.y = ${dy}; drBack${di + 1}.Position.z = ${dz0};`);
+          lines.push(`var drSideL${di + 1} = AddPanel(${drBoxD}, ${drBoxH}); drSideL${di + 1}.Name = 'Tortma chap yon #${di + 1}'; drSideL${di + 1}.SetMaterial(matLDSP); drSideL${di + 1}.RotateY(90); drSideL${di + 1}.Position.x = ${dx0}; drSideL${di + 1}.Position.y = ${dy}; drSideL${di + 1}.Position.z = ${dz0};`);
+          lines.push(`var drSideR${di + 1} = AddPanel(${drBoxD}, ${drBoxH}); drSideR${di + 1}.Name = 'Tortma ong yon #${di + 1}'; drSideR${di + 1}.SetMaterial(matLDSP); drSideR${di + 1}.RotateY(90); drSideR${di + 1}.Position.x = ${dx0 + th + drBoxW}; drSideR${di + 1}.Position.y = ${dy}; drSideR${di + 1}.Position.z = ${dz0};`);
+          lines.push(`var drBot${di + 1} = AddPanel(${drBoxW + 2 * th - 4}, ${drBoxD - 4}); drBot${di + 1}.Name = 'Tortma tubi HDF #${di + 1}'; drBot${di + 1}.SetMaterial(matHDF); drBot${di + 1}.RotateX(90); drBot${di + 1}.Position.x = ${dx0 + 2}; drBot${di + 1}.Position.y = ${dy - 4}; drBot${di + 1}.Position.z = ${dz0 + 2};`);
+          if (includeCNC) {
+            lines.push(`AddFastener('Teleskopik rels 12.7mm', ${th}, ${dy + 37}, 37);`);
+          }
+        }
+      }
+
+      const dCount = Math.max(0, state.doors || 0);
+      if (dCount > 0) {
+        if (kupeMode) {
+          const overlap = 40;
+          const kupeW = Math.max(200, Math.round((innerW + overlap * Math.max(0, dCount - 1)) / dCount));
+          const kupeH = Math.max(300, Math.round(H - 2 * th - 40));
+          lines.push(``);
+          lines.push(`// Kupe eshik yo'naltiruvchi profillari`);
+          lines.push(`var railTop = AddPanel(${innerW}, 80); railTop.Name = 'Yuqori kupe rels'; railTop.SetMaterial('Alyuminiy profil'); railTop.RotateX(90); railTop.Position.x = T; railTop.Position.y = H - T - 45; railTop.Position.z = D - 85;`);
+          lines.push(`var railBot = AddPanel(${innerW}, 60); railBot.Name = 'Pastki kupe rels'; railBot.SetMaterial('Alyuminiy profil'); railBot.RotateX(90); railBot.Position.x = T; railBot.Position.y = T; railBot.Position.z = D - 85;`);
+          for (let di = 0; di < dCount; di++) {
+            const dx = Math.round(th + di * (kupeW - overlap));
+            const dz = (di % 2 === 0) ? (D - 45) : (D - 80);
+            lines.push(`var kupeDoor${di + 1} = AddPanel(${kupeW}, ${kupeH}); kupeDoor${di + 1}.Name = 'Kupe eshik #${di + 1}'; kupeDoor${di + 1}.SetMaterial(matLDSP); kupeDoor${di + 1}.Position.x = ${dx}; kupeDoor${di + 1}.Position.y = ${th + 20}; kupeDoor${di + 1}.Position.z = ${dz};`);
+          }
+        } else {
+          const doorW = Math.max(100, Math.round((W / dCount) - 2 * facadeGap - 2 * edgeComp));
+          const doorH = Math.max(150, Math.round((H - 2 * facadeGap) * ((state.doorHeightPct || 100) / 100) - 2 * edgeComp));
+          for (let di = 0; di < dCount; di++) {
+            const dx = Math.round(di * (W / dCount) + facadeGap);
+            lines.push(`var door${di + 1} = AddPanel(${doorW}, ${doorH}); door${di + 1}.Name = 'Eshik Fasad #${di + 1}'; door${di + 1}.SetMaterial(matLDSP); door${di + 1}.Position.x = ${dx}; door${di + 1}.Position.y = ${facadeGap}; door${di + 1}.Position.z = D;`);
+            if (includeCNC) {
+              const hCount = doorH > 2000 ? 5 : (doorH > 1600 ? 4 : (doorH > 900 ? 3 : 2));
+              for (let hi = 0; hi < hCount; hi++) {
+                const hy = Math.round(95 + (hi * (doorH - 190)) / Math.max(1, hCount - 1));
+                lines.push(`AddFastener('Petlya D35 (chashka 22mm)', ${dx + 22}, ${hy}, D);`);
+              }
+            }
+          }
+        }
+      }
+
+      lines.push(``);
+      lines.push(`Action.Commit();`);
+      return lines.join('\n');
+    }
+
+    let lastBazisCode = '';
+    function updateBazisUI(runLint = true) {
+      lastBazisCode = generateBazisScript();
+      const pre = document.getElementById('bazisCodePreview');
+      if (pre) pre.textContent = lastBazisCode;
+      const grainLock = !!document.getElementById('bazisGrainLock')?.checked;
+      const nest = calculate_sheet_nesting(state.parts, 2800, 2070, 4, grainLock);
+      const nestEl = document.getElementById('bazisNestingStats');
+      if (nestEl) {
+        nestEl.innerHTML = `📐 <strong>List nesting (2800×2070 mm):</strong> ${nest.sheets} ta list • ${nest.placedCount}/${nest.totalParts} detal • ${nest.usedAreaM2} m² • Chiqindi: <strong class="text-amber-300">${nest.wastePct}%</strong>`;
+      }
+      if (runLint) {
+        const res = validate_bazis_syntax(lastBazisCode);
+        const lintEl = document.getElementById('bazisLintStatus');
+        if (lintEl) {
+          if (res.ok) {
+            lintEl.innerHTML = `✅ <strong>Sintaksis to‘g‘ri!</strong> (${res.panelCount} panel • ${res.blockCount || 0} blok • ${res.cncCount || 0} furnitura/paz)${res.warnings.length ? '<br>⚠️ ' + res.warnings.join(' | ') : ''}`;
+            lintEl.className = 'mb-2 rounded-lg border border-emerald-500/40 bg-emerald-950/40 px-2.5 py-1.5 text-[11px] text-emerald-200';
+          } else {
+            lintEl.innerHTML = `🔴 <strong>Xatoliklar (${res.errors.length}):</strong> ${res.errors.join(' | ')}`;
+            lintEl.className = 'mb-2 rounded-lg border border-rose-500/40 bg-rose-950/40 px-2.5 py-1.5 text-[11px] text-rose-200';
+          }
+        }
+      }
+    }
+
+    document.getElementById('btnGenBazisJS')?.addEventListener('click', () => {
+      updateBazisUI(true);
+      showToast('BAZIS .js skript yaratildi va tekshirildi!');
+    });
+    document.getElementById('btnValidateBazisJS')?.addEventListener('click', () => {
+      const code = lastBazisCode || generateBazisScript();
+      lastBazisCode = code;
+      const res = validate_bazis_syntax(code);
+      updateBazisUI(true);
+      showToast(res.ok ? '✅ BAZIS sintaksisi xatosiz!' : `🔴 ${res.errors.length} ta sintaksis xatosi topildi!`, !res.ok);
+    });
+    document.getElementById('btnDownloadBazisJS')?.addEventListener('click', () => {
+      if (!lastBazisCode) updateBazisUI(true);
+      const fname = `mebelcraft_${state.type}_${state.w}x${state.h}x${state.d}.js`;
+      export_to_js_file(fname, lastBazisCode);
+    });
+    ['bazisEdgeComp', 'bazisHdfMode', 'bazisGrainLock', 'bazisKupeMode', 'bazisIncludeCNC'].forEach(id => {
+      document.getElementById(id)?.addEventListener('change', () => updateBazisUI(true));
+    });
+
+    function runMasterEngineeringCheck() {
+      const w = Number(state.w) || 900;
+      const h = Number(state.h) || 2100;
+      const d = Number(state.d) || 550;
+      const doors = Number(state.doors) || 0;
+      const shelves = Number(state.shelves) || 0;
+      const drawers = Number(state.drawers) || 0;
+      const th = 16;
+      const innerW = w - 2 * th;
+      const facadeKey = document.getElementById('inpFacadeType')?.value || 'oddiy';
+      const facadeText = document.getElementById('inpFacadeType')?.selectedOptions?.[0]?.text || 'Oddiy ochiladigan';
+      const hwBrand = document.getElementById('inpHardwareBrand')?.value || 'Tasdiqlanmagan';
+      const isKupe = facadeKey === 'kupe' || Boolean(document.getElementById('bazisKupeMode')?.checked);
+      const edgeComp = Number(document.getElementById('bazisEdgeComp')?.value ?? 2);
+      const hdfGroove = (document.getElementById('bazisHdfMode')?.value || 'groove') === 'groove';
+      const doorW = doors > 0 ? w / doors : 0;
+      const doorH = Math.max(150, h - 4);
+      const hingesPerDoor = doorH > 2000 ? 5 : (doorH > 1600 ? 4 : (doorH > 900 ? 3 : 2));
+      const drW = innerW - 25.4 - 2 * th;
+      const dimOk = w >= 250 && h >= 300 && d >= 200 && innerW > 100;
+      const facadeStatus = doors === 0 ? 'PASS' : (!isKupe && doorW > 600 ? 'WARN' : (isKupe && doorW > 1200 ? 'WARN' : 'PASS'));
+      const drStatus = drawers === 0 ? 'PASS' : (drW >= 150 && d >= 350 ? 'PASS' : 'FAIL');
+      const shelfStatus = shelves === 0 ? 'PASS' : (innerW <= 950 ? 'PASS' : 'WARN');
+      const asmStatus = (dimOk && drStatus !== 'FAIL' && d >= 450) ? 'PASS' : (dimOk && drStatus !== 'FAIL' ? 'WARN' : 'FAIL');
+      const matName = document.getElementById('inpMaterial')?.selectedOptions?.[0]?.text || 'LDSP 16mm';
+      const checks = [
+        { id: 1, name: "O‘lchamlar mosligi", status: dimOk ? 'PASS' : 'FAIL', note: `${w}×${h}×${d} mm (ichki eni ${innerW} mm)` },
+        { id: 2, name: "Material qalinligi", status: 'PASS', note: `LDSP ${th} mm hisobga olingan` },
+        { id: 3, name: "Orqa devor (HDF 4mm)", status: 'PASS', note: hdfGroove ? 'Pazga 10 mm kirgan (+20 mm)' : 'Ustidan qoqiladi (-4 mm)' },
+        { id: 4, name: "Kromka kompensatsiyasi", status: 'PASS', note: `${edgeComp} mm/tomon` },
+        { id: 5, name: "Fasad ochilishi va zazor", status: facadeStatus, note: doors === 0 ? 'Fasad yo‘q' : `${facadeText}, eni ~${Math.round(doorW)} mm, zazor 2 mm` },
+        { id: 6, name: "Tortma chiqishi (25.4 mm)", status: drStatus, note: drawers === 0 ? 'Tortma yo‘q' : `Teleskopik 12.7×2=25.4 mm, quti eni ${drW.toFixed(1)} mm` },
+        { id: 7, name: "Petlya / rels soni", status: 'PASS', note: isKupe ? 'Kupe rolik/rels tizimi' : `${hingesPerDoor} ta/eshik (jami ${doors * hingesPerDoor} ta)` },
+        { id: 8, name: "Polka mustahkamligi", status: shelfStatus, note: shelves === 0 ? 'Polka yo‘q' : `Eni ${innerW} mm (${innerW <= 950 ? '≤950 mm' : '>950 mm — peregorodka kerak'})` },
+        { id: 9, name: "2800×2070 listga sig‘ish", status: (h <= 2800 && d <= 2070) ? 'PASS' : 'FAIL', note: (h <= 2800 && d <= 2070) ? 'Standart listga sig‘adi' : 'List o‘lchamidan katta!' },
+        { id: 10, name: "Prisadka chetdan masofa", status: d >= 200 ? 'PASS' : 'WARN', note: 'Petlya chashka 22 mm, Minifix 37 mm (≥15 mm)' },
+        { id: 11, name: "Yig‘ish imkoniyati", status: asmStatus, note: d < 450 ? `Chuqurlik ${d} mm (<450 mm)` : 'Texnologik jihatdan yaroqli' },
+      ];
+      const passCnt = checks.filter(c => c.status === 'PASS').length;
+      const warnCnt = checks.filter(c => c.status === 'WARN').length;
+      const failCnt = checks.filter(c => c.status === 'FAIL').length;
+      const sumEl = document.getElementById('masterCheckSummary');
+      if (sumEl) {
+        sumEl.innerHTML = `✅ PASS: <b>${passCnt}</b> • ⚠️ WARN: <b>${warnCnt}</b> • 🔴 FAIL: <b>${failCnt}</b>`;
+      }
+      const listEl = document.getElementById('masterCheckList');
+      if (listEl) {
+        listEl.innerHTML = checks.map(c => {
+          const ic = c.status === 'PASS' ? '✅' : (c.status === 'WARN' ? '⚠️' : '🔴');
+          const cls = c.status === 'PASS' ? 'border-emerald-500/30 bg-emerald-950/30 text-emerald-100' : (c.status === 'WARN' ? 'border-amber-500/40 bg-amber-950/30 text-amber-100' : 'border-rose-500/40 bg-rose-950/30 text-rose-100');
+          return `<div class="rounded-lg border px-2.5 py-1 ${cls}">${ic} <b>${c.id}. ${c.name}:</b> ${c.note}</div>`;
+        }).join('');
+      }
+      const docText = [
+        `=== MEBELCRAFT AI — 12-BO‘LIMLI ISHLAB CHIQARISH HUJJATI ===`,
+        `1. Dizayn: ${state.type.toUpperCase()} — ${facadeText} | Material: ${matName}`,
+        `2. 3D Model: MebelCraft 3D Web-Configurator (Front/Side/Top/3D/Exploded)`,
+        `3. Umumiy o‘lcham: ${w}×${h}×${d} mm`,
+        `4. Ichki konstruksiya: LDSP ${th} mm, HDF 4 mm (${hdfGroove ? 'pazga 10 mm' : 'ustidan'}), polka: ${shelves} ta, tortma: ${drawers} ta`,
+        `5. Raskroy: LDSP va HDF 4mm alohida (2800×2070 mm, Guillotine BSSF, 4 mm arra qalinligi)`,
+        `6. Kromka: ${edgeComp} mm/tomon kompensatsiya bilan`,
+        `7. Furnitura: Brend ${hwBrand} (aniq model raqami tasdiqlanmagan — katalogdan tanlang) | Petlya: ${isKupe ? 0 : doors * hingesPerDoor} ta | Rels: ${drawers} juft`,
+        `8. Prisadka: Petlya chashka D35 (22 mm), Minifix D15 (37 mm), Konfirmat D8, teleskopik rels 12.7 mm/tomon`,
+        `9. Material sarfi: Tahlil & Smeta va Raskroy 2D bo‘limlarida hisoblangan`,
+        `10. Yig‘ish ketma-ketligi: 1) Korpus → 2) HDF diagonal → 3) Polkalar → 4) Tortma/rels → 5) Fasad zazor (2 mm)`,
+        `11. Texnik chizmalar: Old, Yon, Tepa, 3D Perspektiv, Ichki va Exploded View`,
+        `12. Eksport fayllar: BAZIS .js API skripti (eslatma: haqiqiy .b3d binary fayl yaratilmaydi)`,
+        `--------------------------------------------------------------`,
+        `Avtomatik tekshiruv: PASS ${passCnt} | WARN ${warnCnt} | FAIL ${failCnt}`
+      ].join('\n');
+      const prevEl = document.getElementById('masterDocPreview');
+      if (prevEl) prevEl.textContent = docText;
+      return docText;
+    }
+
+    document.getElementById('btnGenMasterDoc')?.addEventListener('click', () => {
+      runMasterEngineeringCheck();
+      showToast('12-bo‘limli ishlab chiqarish hujjati yangilandi!');
+    });
+    document.getElementById('btnCopyMasterDoc')?.addEventListener('click', () => {
+      const txt = runMasterEngineeringCheck();
+      navigator.clipboard?.writeText(txt).then(() => showToast('Hujjat nusxalandi!')).catch(() => showToast('Nusxalashda xato', true));
+    });
+    ['inpFacadeType', 'inpHardwareBrand'].forEach(id => {
+      document.getElementById(id)?.addEventListener('change', () => {
+        if (id === 'inpFacadeType') {
+          const km = document.getElementById('bazisKupeMode');
+          if (km) km.checked = (document.getElementById(id).value === 'kupe');
+        }
+        runMasterEngineeringCheck();
+      });
+    });
+
+        document.getElementById('btnPrintKP').addEventListener('click', () => {
       document.getElementById('printArea').innerHTML = `
         <h1 style="font-size:20px;font-weight:bold;">MebelCraft AI — Tijorat Taklifi va Birkalar</h1>
         <p>${document.getElementById('kpPreview').innerText}</p>
