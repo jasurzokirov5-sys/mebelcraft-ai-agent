@@ -1,0 +1,29 @@
+MebelCraft AI Agent (Full v5) — Barcha Fayllar va O'rnatish Qo'llanmasi
+======================================================================
+
+Arxiv ichidagi barcha fayllar (hammasi bitta joyda):
+1. server.py              -> Telegram bot va Flask server (asosiy/root papkaga)
+2. MASTER_SKILL.md        -> AI muhandis qoidalari va 11/12-bandli standartlar (root papkaga)
+3. materials_eman50.json  -> 50 ta Eman.uz material katalogi (root papkaga)
+4. bazis_watcher.py       -> Windows'da mebelcraft_*.js fayllarni BAZIS'ga ko'chiruvchi skript
+5. test_agent.py          -> Sintaksis va funksional test skripti (root papkaga)
+6. public/index.html      -> 3D konstruktor (Pro-v4 + YANGI erkin Shtanga funksiyasi!)
+7. QOLLANMA_UZ.txt        -> Ushbu qo'llanma
+
+YANGI QO'SHILGAN (v5):
+- Avtomatik qat'iy shtanga olib tashlandi.
+- Alohida "➕ Shtanga" funksiyasi qo'shildi (6 tagacha shtanga):
+  * Tepa / Past (mm) slayder va -20 / +20 tugmalari
+  * Orqa / Oldi (mm) slayder va -10 / +10 tugmalari
+  * Bo'lim tanlash (Butun eni, 1-bo'lim, 2-bo'lim ...)
+  * Metall flanetslar bilan to'g'ri o'rnatish va 🗑 o'chirish tugmasi
+
+O'RNATISH TARTIBI:
+1. ZIP arxivni oching (Extract All / Hammasini chiqarish).
+2. GitHub: https://github.com/jasurzokirov5-sys/mebelcraft-ai-agent ni oching.
+3. Root (asosiy) papkaga "Add file -> Upload files" orqali quyidagi 5 ta faylni yuklang:
+   server.py, MASTER_SKILL.md, materials_eman50.json, test_agent.py, bazis_watcher.py
+   va "Commit changes" bosing.
+4. GitHub'dagi "public" papkasini ochib, "Add file -> Upload files" orqali
+   arxivdagi public/index.html faylini yuklang va "Commit changes" bosing.
+5. Render (https://mebelcraft-ai-agent.onrender.com) 1-3 daqiqada avtomatik yangilanadi.
