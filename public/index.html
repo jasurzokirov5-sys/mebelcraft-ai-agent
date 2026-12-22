@@ -55,6 +55,7 @@
       <button data-tab="kp" class="tab-btn rounded-lg border border-slate-700 bg-slate-800/80 px-2 py-2 text-[11px] font-semibold text-slate-200 sm:px-3 sm:text-xs">🏷️ KP & Birkalar</button>
       <button data-tab="xotira" class="tab-btn rounded-lg border border-slate-700 bg-slate-800/80 px-2 py-2 text-[11px] font-semibold text-slate-200 sm:px-3 sm:text-xs">🧠 AI O'qitish</button>
       <button data-tab="fayl" class="tab-btn rounded-lg border border-slate-700 bg-slate-800/80 px-2 py-2 text-[11px] font-semibold text-slate-200 sm:px-3 sm:text-xs">📤 Fayl Yuklash</button>
+      <button data-tab="flatma" class="tab-btn rounded-lg border border-indigo-500/60 bg-indigo-900/50 px-2 py-2 text-[11px] font-semibold text-indigo-100 sm:px-3 sm:text-xs">✨ Flatma Studio</button>
     </nav>
   </header>
 
@@ -584,6 +585,107 @@
         </div>
       </div>
 
+      <!-- Flatma Studio Tab -->
+      <div id="tab-flatma" class="tab-panel hidden flex-col gap-3">
+        <!-- 1. Ready-Made Templates -->
+        <div class="glass rounded-2xl p-4">
+          <h2 class="mb-1 text-sm font-bold text-white">📦 Tayyor Shablonlar (Flatma kutubxonasi)</h2>
+          <p class="mb-3 text-[11px] text-slate-400">Bir bosish bilan tayyor mebel parametrlarini 3D sahnaga yuklang.</p>
+          <div id="flatmaTemplatesBox" class="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            <button data-tpl="garderob_1800" class="tpl-btn rounded-xl border border-slate-700 bg-slate-900/80 px-2.5 py-2 text-left text-[11px] text-slate-200 hover:border-indigo-400"><b>Garderob 1800</b><br><span class="text-slate-400">1800×2200×600 • 3 eshik</span></button>
+            <button data-tpl="kupe_2000" class="tpl-btn rounded-xl border border-slate-700 bg-slate-900/80 px-2.5 py-2 text-left text-[11px] text-slate-200 hover:border-indigo-400"><b>Kupe 2000</b><br><span class="text-slate-400">2000×2400×650 • 2 kupe</span></button>
+            <button data-tpl="oshxona_3000" class="tpl-btn rounded-xl border border-slate-700 bg-slate-900/80 px-2.5 py-2 text-left text-[11px] text-slate-200 hover:border-indigo-400"><b>Oshxona 3000</b><br><span class="text-slate-400">3000×2400×600 • L-blok</span></button>
+            <button data-tpl="stol_1200" class="tpl-btn rounded-xl border border-slate-700 bg-slate-900/80 px-2.5 py-2 text-left text-[11px] text-slate-200 hover:border-indigo-400"><b>Kompyuter stoli</b><br><span class="text-slate-400">1200×750×600 • 3 tortma</span></button>
+            <button data-tpl="prihojka_1400" class="tpl-btn rounded-xl border border-slate-700 bg-slate-900/80 px-2.5 py-2 text-left text-[11px] text-slate-200 hover:border-indigo-400"><b>Prihojka 1400</b><br><span class="text-slate-400">1400×2100×420 • 2 eshik</span></button>
+            <button data-tpl="tumba_500" class="tpl-btn rounded-xl border border-slate-700 bg-slate-900/80 px-2.5 py-2 text-left text-[11px] text-slate-200 hover:border-indigo-400"><b>Tumba 500</b><br><span class="text-slate-400">500×550×450 • 2 tortma</span></button>
+          </div>
+        </div>
+
+        <!-- 2. Surface Finish Selector -->
+        <div class="glass rounded-2xl p-4">
+          <h2 class="mb-1 text-sm font-bold text-white">🎨 Yuza Turi (3D Material Finish)</h2>
+          <p class="mb-2.5 text-[11px] text-slate-400">Korpus va fasad ko‘rinishini real vaqtda o‘zgartiring.</p>
+          <div id="surfaceFinishBtns" class="flex flex-wrap gap-1.5">
+            <button data-finish="mat" class="finish-btn rounded-lg border border-indigo-400 bg-indigo-600/30 px-3 py-1.5 text-[11px] font-semibold text-white">Mat</button>
+            <button data-finish="yaltiroq" class="finish-btn rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-1.5 text-[11px] font-semibold text-slate-200">Yaltiroq</button>
+            <button data-finish="metall" class="finish-btn rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-1.5 text-[11px] font-semibold text-slate-200">Metall</button>
+            <button data-finish="shisha" class="finish-btn rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-1.5 text-[11px] font-semibold text-slate-200">Shisha</button>
+            <button data-finish="kozgu" class="finish-btn rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-1.5 text-[11px] font-semibold text-slate-200">Ko'zgu</button>
+          </div>
+        </div>
+
+        <!-- 3. Flatma Sketch (2D -> 3D) -->
+        <div class="glass rounded-2xl p-4">
+          <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-white">✏️ Flatma Sketch (2D Eskiz → 3D)</h2>
+              <p class="text-[11px] text-slate-400">Maydonga bosib o‘rta baka, polka yoki tortma chizing va 3D ga aylantiring.</p>
+            </div>
+            <div class="flex flex-wrap gap-1">
+              <button data-skmode="divider" class="sk-mode-btn rounded-lg border border-indigo-400 bg-indigo-600/30 px-2 py-1 text-[10px] font-semibold text-white">🧱 O'rta baka</button>
+              <button data-skmode="shelf" class="sk-mode-btn rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-[10px] font-semibold text-slate-200">📚 Polka</button>
+              <button data-skmode="drawer" class="sk-mode-btn rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-[10px] font-semibold text-slate-200">🗄 Tortma</button>
+            </div>
+          </div>
+          <canvas id="flatmaSketchCanvas" width="380" height="240" class="w-full cursor-crosshair rounded-xl border border-slate-700 bg-slate-950/90"></canvas>
+          <div class="mt-2 flex flex-wrap items-center justify-between gap-2">
+            <span id="sketchStatsLbl" class="text-[11px] text-slate-400">Baka: 0 | Polka: 0 | Tortma: 0</span>
+            <div class="flex gap-1.5">
+              <button id="btnSketchClear" class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-[11px] text-slate-200">🗑 Tozalash</button>
+              <button id="btnSketchApply3D" class="rounded-lg bg-indigo-600 px-3 py-1.5 text-[11px] font-semibold text-white">🚀 3D ga aylantirish</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Step-by-Step Assembly Mode -->
+        <div class="glass rounded-2xl p-4">
+          <div class="mb-2 flex items-center justify-between gap-2">
+            <h2 class="text-sm font-bold text-white">🔧 Yig‘ish Qo‘llanmasi Rejimi</h2>
+            <span id="assemblyStepLbl" class="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] font-semibold text-indigo-300">8 / 8 (To‘liq)</span>
+          </div>
+          <input id="rngAssemblyStep" type="range" min="1" max="8" step="1" value="8" class="w-full accent-indigo-500" />
+          <div id="assemblyChecklist" class="mt-2 grid grid-cols-2 gap-1 text-[11px] text-slate-300 sm:grid-cols-4"></div>
+        </div>
+
+        <!-- 5. 3D Export (.obj / .stl) -->
+        <div class="glass rounded-2xl p-4">
+          <h2 class="mb-1 text-sm font-bold text-white">📤 3D Eksport (.obj / .stl)</h2>
+          <p class="mb-2.5 text-[11px] text-slate-400">Joriy 3D modelni Blender, 3ds Max, SolidWorks yoki 3D printer uchun yuklab oling.</p>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnExportOBJ" class="rounded-xl bg-sky-600 px-3 py-2 text-xs font-semibold text-white hover:bg-sky-500">⬇️ .OBJ yuklab olish</button>
+            <button id="btnExportSTL" class="rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-500">⬇️ .STL yuklab olish</button>
+          </div>
+        </div>
+
+        <!-- 6. Project Variants & Version History -->
+        <div class="glass rounded-2xl p-4">
+          <h2 class="mb-1 text-sm font-bold text-white">🗂 Loyiha Variantlari (Versiyalar tarixi)</h2>
+          <p class="mb-2.5 text-[11px] text-slate-400">Bir nechta variantni saqlang, taqqoslang va istalgan payt tiklang (brauzerda saqlanadi).</p>
+          <div class="flex gap-2">
+            <input id="inpVariantName" type="text" placeholder="Variant nomi (masalan: Oq kupe v1)" class="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white placeholder-slate-500" />
+            <button id="btnSaveVariant" class="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white">💾 Saqlash</button>
+          </div>
+          <div id="variantsListBox" class="mt-2.5 flex max-h-52 flex-col gap-1.5 overflow-y-auto text-[11px]"></div>
+        </div>
+
+        <!-- 7. Mini-CRM (7 stages) -->
+        <div class="glass rounded-2xl p-4">
+          <div class="mb-2 flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-bold text-white">👥 Mini-CRM (7 bosqichli buyurtmalar)</h2>
+              <p class="text-[11px] text-slate-400">Mijoz buyurtmalarini joriy model va narx bilan birga saqlang.</p>
+            </div>
+            <span id="crmCountLbl" class="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] text-emerald-300">0 ta</span>
+          </div>
+          <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            <input id="crmClientName" type="text" placeholder="Mijoz ismi" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white placeholder-slate-500" />
+            <input id="crmClientPhone" type="text" placeholder="Telefon (+998...)" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white placeholder-slate-500" />
+            <button id="btnCrmAdd" class="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white">➕ Buyurtma qo‘shish</button>
+          </div>
+          <div id="crmListBox" class="mt-2.5 flex max-h-60 flex-col gap-1.5 overflow-y-auto text-[11px]"></div>
+        </div>
+      </div>
+
     </section>
   </main>
 
@@ -798,6 +900,8 @@
       dividers: 0,          // o'rta baka (vertical dividers) count
       manualDividersX: [],  // custom X positions in mm from left inner wall
       rods: [],             // custom clothes rods: [{ y: mm, z: mm, sec: -1|0|1.. }]
+      surfaceFinish: 'mat', // mat | yaltiroq | metall | shisha | kozgu
+      assemblyStep: 8,      // 1..8 step-by-step assembly visibility
       shelfWidthPct: 100,   // % of inner width
       drawerWidthPct: 100,  // % of inner width
       doorHeightPct: 100,   // % of cabinet height
@@ -1738,13 +1842,21 @@
         if (isFront && state.hideFront) return;
         const useErr = isErr && state.highlightErrors;
         const useWood = !useErr && (matInfo.wood || matInfo.id === 'eman' || matInfo.id === 'yongoq');
+        const finishMap = {
+          mat: { roughness: 0.72, metalness: 0.03, opacity: 1.0, transparent: false },
+          yaltiroq: { roughness: 0.14, metalness: 0.08, opacity: 1.0, transparent: false },
+          metall: { roughness: 0.25, metalness: 0.85, opacity: 1.0, transparent: false },
+          shisha: { roughness: 0.08, metalness: 0.15, opacity: 0.35, transparent: true },
+          kozgu: { roughness: 0.04, metalness: 0.95, opacity: 1.0, transparent: false }
+        };
+        const fin = finishMap[state.surfaceFinish] || finishMap.mat;
         const m = new THREE.MeshStandardMaterial({
           color: useErr ? errColor : baseColor,
-          map: useWood ? getWoodTexture() : null,
-          transparent: state.xray,
-          opacity: state.xray ? 0.35 : 1.0,
-          roughness: 0.72,
-          metalness: 0.03
+          map: (useWood && state.surfaceFinish !== 'shisha' && state.surfaceFinish !== 'kozgu') ? getWoodTexture() : null,
+          transparent: state.xray || fin.transparent,
+          opacity: state.xray ? 0.35 : fin.opacity,
+          roughness: fin.roughness,
+          metalness: fin.metalness
         });
         const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
         let px = x, py = y, pz = z;
@@ -2744,6 +2856,7 @@
       }
       updateKitchenMoveHud();
       rebuild3D();
+      if (typeof applyAssemblyFilter === 'function') applyAssemblyFilter();
     });
 
     document.querySelectorAll('.kmove-btn').forEach(btn => {
@@ -2929,6 +3042,7 @@
         panel.classList.remove('hidden');
         if (target === 'raskroy') drawRaskroy2D();
         if (target === 'prisadka') updateBazisUI(true);
+        if (target === 'flatma') { drawFlatmaSketch(); renderVariants(); renderCrmOrders(); renderAssemblyChecklist(); }
         if (window.innerWidth < 1024) {
           panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -4130,6 +4244,403 @@
         }
       }
     });
+
+    // ==================== FLATMA STUDIO (v6) ====================
+    const FLATMA_TEMPLATES = {
+      garderob_1800: { type: 'shkaf', w: 1800, h: 2200, d: 600, doors: 3, shelves: 4, drawers: 2, dividers: 1 },
+      kupe_2000: { type: 'kupe', w: 2000, h: 2400, d: 650, doors: 2, shelves: 6, drawers: 3, dividers: 1 },
+      oshxona_3000: { type: 'kuxnya', w: 3000, h: 2400, d: 600, doors: 6, shelves: 6, drawers: 3, dividers: 2 },
+      stol_1200: { type: 'shkaf', w: 1200, h: 750, d: 600, doors: 0, shelves: 1, drawers: 3, dividers: 1 },
+      prihojka_1400: { type: 'shkaf', w: 1400, h: 2100, d: 420, doors: 2, shelves: 4, drawers: 2, dividers: 1 },
+      tumba_500: { type: 'shkaf', w: 500, h: 550, d: 450, doors: 0, shelves: 0, drawers: 2, dividers: 0 }
+    };
+
+    document.querySelectorAll('.tpl-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const t = FLATMA_TEMPLATES[btn.dataset.tpl];
+        if (!t) return;
+        state.type = t.type;
+        state.w = t.w; state.h = t.h; state.d = t.d;
+        state.doors = t.doors; state.shelves = t.shelves; state.drawers = t.drawers; state.dividers = t.dividers;
+        state.manualShelvesY = []; state.manualDividersX = []; state.rods = [];
+        ['inpType','inpW','inpH','inpD','inpDoors','inpShelves','inpDrawers'].forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          if (id === 'inpType') el.value = t.type;
+          if (id === 'inpW') el.value = t.w;
+          if (id === 'inpH') el.value = t.h;
+          if (id === 'inpD') el.value = t.d;
+          if (id === 'inpDoors') el.value = t.doors;
+          if (id === 'inpShelves') el.value = t.shelves;
+          if (id === 'inpDrawers') el.value = t.drawers;
+        });
+        refreshAll();
+        drawFlatmaSketch();
+        if (typeof showToast === 'function') showToast(`Shablon yuklandi: ${btn.dataset.tpl}`);
+      });
+    });
+
+    // Surface Finish Selector
+    document.querySelectorAll('.finish-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.surfaceFinish = btn.dataset.finish || 'mat';
+        document.querySelectorAll('.finish-btn').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('border-indigo-400', active);
+          b.classList.toggle('bg-indigo-600/30', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('border-slate-700', !active);
+          b.classList.toggle('bg-slate-900/80', !active);
+          b.classList.toggle('text-slate-200', !active);
+        });
+        rebuild3D();
+        applyAssemblyFilter();
+      });
+    });
+
+    // Flatma Sketch (2D Canvas -> 3D)
+    const sketchState = { mode: 'divider', dividersPct: [], shelvesPct: [], drawers: 0 };
+    function drawFlatmaSketch() {
+      const cvs = document.getElementById('flatmaSketchCanvas');
+      if (!cvs) return;
+      const ctx = cvs.getContext('2d');
+      const W = cvs.width, H = cvs.height, pad = 22;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, W, H);
+
+      const bx = pad, by = pad, bw = W - pad * 2, bh = H - pad * 2;
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(bx, by, bw, bh);
+
+      // Draw drawers at bottom
+      if (sketchState.drawers > 0) {
+        const dh = Math.min(bh * 0.42, sketchState.drawers * 22);
+        const step = dh / sketchState.drawers;
+        for (let i = 0; i < sketchState.drawers; i++) {
+          const y = by + bh - dh + i * step;
+          ctx.fillStyle = 'rgba(16, 185, 129, 0.22)';
+          ctx.fillRect(bx + 4, y + 2, bw - 8, step - 4);
+          ctx.strokeStyle = '#34d399';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(bx + 4, y + 2, bw - 8, step - 4);
+        }
+      }
+      // Draw dividers
+      sketchState.dividersPct.forEach(p => {
+        const x = bx + p * bw;
+        ctx.strokeStyle = '#818cf8';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(x, by); ctx.lineTo(x, by + bh); ctx.stroke();
+      });
+      // Draw shelves
+      sketchState.shelvesPct.forEach(p => {
+        const y = by + (1 - p) * bh;
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(bx, y); ctx.lineTo(bx + bw, y); ctx.stroke();
+      });
+      // Labels
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '11px sans-serif';
+      ctx.fillText(`${state.w} mm`, W / 2 - 22, H - 6);
+      const lbl = document.getElementById('sketchStatsLbl');
+      if (lbl) lbl.textContent = `Baka: ${sketchState.dividersPct.length} | Polka: ${sketchState.shelvesPct.length} | Tortma: ${sketchState.drawers}`;
+    }
+
+    document.querySelectorAll('.sk-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sketchState.mode = btn.dataset.skmode;
+        document.querySelectorAll('.sk-mode-btn').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('border-indigo-400', active);
+          b.classList.toggle('bg-indigo-600/30', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('border-slate-700', !active);
+          b.classList.toggle('bg-slate-900', !active);
+          b.classList.toggle('text-slate-200', !active);
+        });
+      });
+    });
+
+    const skCanvas = document.getElementById('flatmaSketchCanvas');
+    if (skCanvas) {
+      skCanvas.addEventListener('click', (e) => {
+        const rect = skCanvas.getBoundingClientRect();
+        const x = (e.clientX - rect.left) * (skCanvas.width / rect.width);
+        const y = (e.clientY - rect.top) * (skCanvas.height / rect.height);
+        const pad = 22;
+        const px = Math.min(0.92, Math.max(0.08, (x - pad) / (skCanvas.width - pad * 2)));
+        const py = Math.min(0.92, Math.max(0.08, 1 - (y - pad) / (skCanvas.height - pad * 2)));
+        if (sketchState.mode === 'divider') {
+          if (sketchState.dividersPct.length < 4) sketchState.dividersPct.push(px);
+        } else if (sketchState.mode === 'shelf') {
+          if (sketchState.shelvesPct.length < 10) sketchState.shelvesPct.push(py);
+        } else if (sketchState.mode === 'drawer') {
+          sketchState.drawers = (sketchState.drawers % 6) + 1;
+        }
+        drawFlatmaSketch();
+      });
+    }
+
+    document.getElementById('btnSketchClear')?.addEventListener('click', () => {
+      sketchState.dividersPct = [];
+      sketchState.shelvesPct = [];
+      sketchState.drawers = 0;
+      drawFlatmaSketch();
+    });
+
+    document.getElementById('btnSketchApply3D')?.addEventListener('click', () => {
+      const th = (state.materials.find(m => m.id === state.materialId)?.thickness || 16);
+      const innerW = Math.max(200, state.w - th * 2);
+      const innerH = Math.max(200, state.h - th * 2);
+      state.dividers = sketchState.dividersPct.length;
+      state.manualDividersX = sketchState.dividersPct.slice().sort((a,b) => a - b).map(p => Math.round(p * innerW));
+      state.shelves = sketchState.shelvesPct.length;
+      state.manualShelvesY = sketchState.shelvesPct.slice().sort((a,b) => a - b).map(p => Math.round(p * innerH));
+      state.drawers = sketchState.drawers;
+      const inpS = document.getElementById('inpShelves'); if (inpS) inpS.value = state.shelves;
+      const inpDr = document.getElementById('inpDrawers'); if (inpDr) inpDr.value = state.drawers;
+      refreshAll();
+      if (typeof showToast === 'function') showToast('2D eskiz 3D modelga aylantirildi!');
+    });
+
+    // Step-by-Step Assembly Mode (1..8)
+    const ASSEMBLY_STEPS = [
+      '1. Yon devorlar', '2. Tag va tepa', '3. O\'rta baka', '4. Orqa HDF',
+      '5. Polkalar', '6. Shtangalar', '7. Tortmalar', '8. Fasad / Eshiklar'
+    ];
+    function renderAssemblyChecklist() {
+      const box = document.getElementById('assemblyChecklist');
+      const lbl = document.getElementById('assemblyStepLbl');
+      if (lbl) lbl.textContent = `${state.assemblyStep} / 8${state.assemblyStep === 8 ? ' (To‘liq)' : ''}`;
+      if (!box) return;
+      box.innerHTML = ASSEMBLY_STEPS.map((name, idx) => {
+        const done = (idx + 1) <= state.assemblyStep;
+        return `<div class="rounded-lg border px-2 py-1 ${done ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200' : 'border-slate-700 bg-slate-900/60 text-slate-500'}">${done ? '✅' : '⬜'} ${name}</div>`;
+      }).join('');
+    }
+    function applyAssemblyFilter() {
+      if (!furnitureGroup || state.assemblyStep >= 8) {
+        if (furnitureGroup) furnitureGroup.children.forEach(c => { c.visible = true; });
+        renderAssemblyChecklist();
+        return;
+      }
+      const s = 0.001;
+      const W = state.w * s, H = state.h * s, D = state.d * s;
+      furnitureGroup.children.forEach(obj => {
+        if (!obj.geometry || !obj.geometry.parameters) { obj.visible = true; return; }
+        const p = obj.geometry.parameters;
+        const bw = p.width || 0, bh = p.height || 0, bd = p.depth || 0;
+        const pz = obj.position.z;
+        let step = 8;
+        if (p.radiusTop !== undefined) step = 6; // cylinder rods
+        else if (bd < 0.01 && bw > W * 0.6 && bh > H * 0.6) step = 4; // back HDF
+        else if (bw < 0.04 && bh > H * 0.7 && Math.abs(obj.position.x) > W * 0.35) step = 1; // side walls
+        else if (bh < 0.04 && bw > W * 0.7) step = 2; // top/bottom
+        else if (bw < 0.04 && bh > H * 0.5) step = 3; // vertical dividers
+        else if (pz > D * 0.32 && bh > H * 0.25) step = 8; // front doors
+        else if (bh > 0.08 && bd > 0.1 && pz > -D * 0.1 && bh < 0.32) step = 7; // drawers
+        else if (bh < 0.04 && bw > 0.15) step = 5; // shelves
+        obj.visible = step <= state.assemblyStep;
+      });
+      renderAssemblyChecklist();
+    }
+    document.getElementById('rngAssemblyStep')?.addEventListener('input', (e) => {
+      state.assemblyStep = parseInt(e.target.value, 10) || 8;
+      applyAssemblyFilter();
+    });
+
+    // Real 3D Exporters (.OBJ & .STL)
+    function downloadTextFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime || 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    function exportFurnitureOBJ() {
+      if (!furnitureGroup) return;
+      furnitureGroup.updateMatrixWorld(true);
+      let out = '# MebelCraft AI Agent - Flatma Studio OBJ Export\n';
+      let vOffset = 1;
+      const v = new THREE.Vector3();
+      furnitureGroup.traverse(obj => {
+        if (!obj.isMesh || !obj.visible || !obj.geometry) return;
+        const pos = obj.geometry.attributes.position;
+        if (!pos) return;
+        out += `o part_${vOffset}\n`;
+        for (let i = 0; i < pos.count; i++) {
+          v.fromBufferAttribute(pos, i).applyMatrix4(obj.matrixWorld);
+          out += `v ${v.x.toFixed(4)} ${v.y.toFixed(4)} ${v.z.toFixed(4)}\n`;
+        }
+        const idx = obj.geometry.index;
+        if (idx) {
+          for (let i = 0; i < idx.count; i += 3) {
+            out += `f ${idx.getX(i)+vOffset} ${idx.getX(i+1)+vOffset} ${idx.getX(i+2)+vOffset}\n`;
+          }
+        } else {
+          for (let i = 0; i < pos.count; i += 3) {
+            out += `f ${i+vOffset} ${i+1+vOffset} ${i+2+vOffset}\n`;
+          }
+        }
+        vOffset += pos.count;
+      });
+      downloadTextFile(`mebelcraft_${state.type}_${state.w}x${state.h}x${state.d}.obj`, out, 'text/plain');
+      if (typeof showToast === 'function') showToast('.OBJ fayl yuklab olindi!');
+    }
+    function exportFurnitureSTL() {
+      if (!furnitureGroup) return;
+      furnitureGroup.updateMatrixWorld(true);
+      let out = 'solid mebelcraft\n';
+      const vA = new THREE.Vector3(), vB = new THREE.Vector3(), vC = new THREE.Vector3();
+      const cb = new THREE.Vector3(), ab = new THREE.Vector3();
+      function writeTri(a, b, c) {
+        cb.subVectors(c, b); ab.subVectors(a, b); cb.cross(ab).normalize();
+        out += `  facet normal ${cb.x.toFixed(5)} ${cb.y.toFixed(5)} ${cb.z.toFixed(5)}\n    outer loop\n`;
+        out += `      vertex ${a.x.toFixed(4)} ${a.y.toFixed(4)} ${a.z.toFixed(4)}\n`;
+        out += `      vertex ${b.x.toFixed(4)} ${b.y.toFixed(4)} ${b.z.toFixed(4)}\n`;
+        out += `      vertex ${c.x.toFixed(4)} ${c.y.toFixed(4)} ${c.z.toFixed(4)}\n`;
+        out += '    endloop\n  endfacet\n';
+      }
+      furnitureGroup.traverse(obj => {
+        if (!obj.isMesh || !obj.visible || !obj.geometry) return;
+        const pos = obj.geometry.attributes.position;
+        if (!pos) return;
+        const idx = obj.geometry.index;
+        if (idx) {
+          for (let i = 0; i < idx.count; i += 3) {
+            vA.fromBufferAttribute(pos, idx.getX(i)).applyMatrix4(obj.matrixWorld);
+            vB.fromBufferAttribute(pos, idx.getX(i+1)).applyMatrix4(obj.matrixWorld);
+            vC.fromBufferAttribute(pos, idx.getX(i+2)).applyMatrix4(obj.matrixWorld);
+            writeTri(vA, vB, vC);
+          }
+        } else {
+          for (let i = 0; i < pos.count; i += 3) {
+            vA.fromBufferAttribute(pos, i).applyMatrix4(obj.matrixWorld);
+            vB.fromBufferAttribute(pos, i+1).applyMatrix4(obj.matrixWorld);
+            vC.fromBufferAttribute(pos, i+2).applyMatrix4(obj.matrixWorld);
+            writeTri(vA, vB, vC);
+          }
+        }
+      });
+      out += 'endsolid mebelcraft\n';
+      downloadTextFile(`mebelcraft_${state.type}_${state.w}x${state.h}x${state.d}.stl`, out, 'application/sla');
+      if (typeof showToast === 'function') showToast('.STL fayl yuklab olindi!');
+    }
+    document.getElementById('btnExportOBJ')?.addEventListener('click', exportFurnitureOBJ);
+    document.getElementById('btnExportSTL')?.addEventListener('click', exportFurnitureSTL);
+
+    // Project Variants & Version History (localStorage)
+    const VARIANTS_KEY = 'mebelcraft_variants_v6';
+    function loadVariants() { try { return JSON.parse(localStorage.getItem(VARIANTS_KEY) || '[]'); } catch { return []; } }
+    function saveVariants(arr) { localStorage.setItem(VARIANTS_KEY, JSON.stringify(arr)); }
+    function renderVariants() {
+      const box = document.getElementById('variantsListBox');
+      if (!box) return;
+      const arr = loadVariants();
+      if (!arr.length) { box.innerHTML = '<div class="text-slate-500">Hali variant saqlanmagan.</div>'; return; }
+      box.innerHTML = arr.map((v, i) => `
+        <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-700 bg-slate-900/80 px-2.5 py-2">
+          <div><b class="text-white">${v.name}</b> <span class="text-slate-400">• ${v.w}×${v.h}×${v.d} mm • ${v.price}</span><br><span class="text-[10px] text-slate-500">${v.date} | ${v.doors} eshik, ${v.shelves} polka, ${v.drawers} tortma</span></div>
+          <div class="flex gap-1">
+            <button data-vidx="${i}" class="var-restore-btn rounded bg-indigo-600/80 px-2 py-1 text-[10px] text-white">Tiklash</button>
+            <button data-vidx="${i}" class="var-del-btn rounded bg-rose-600/70 px-2 py-1 text-[10px] text-white">O'chirish</button>
+          </div>
+        </div>`).join('');
+      box.querySelectorAll('.var-restore-btn').forEach(b => b.addEventListener('click', () => {
+        const v = loadVariants()[parseInt(b.dataset.vidx, 10)];
+        if (!v) return;
+        Object.assign(state, {
+          type: v.type, w: v.w, h: v.h, d: v.d, doors: v.doors, shelves: v.shelves, drawers: v.drawers,
+          dividers: v.dividers || 0, materialId: v.materialId || state.materialId,
+          surfaceFinish: v.surfaceFinish || 'mat',
+          manualShelvesY: v.manualShelvesY || [], manualDividersX: v.manualDividersX || [],
+          rods: v.rods || []
+        });
+        refreshAll();
+        if (typeof showToast === 'function') showToast(`Variant tiklandi: ${v.name}`);
+      }));
+      box.querySelectorAll('.var-del-btn').forEach(b => b.addEventListener('click', () => {
+        const list = loadVariants();
+        list.splice(parseInt(b.dataset.vidx, 10), 1);
+        saveVariants(list);
+        renderVariants();
+      }));
+    }
+    document.getElementById('btnSaveVariant')?.addEventListener('click', () => {
+      const inp = document.getElementById('inpVariantName');
+      const name = (inp?.value || '').trim() || `Variant ${loadVariants().length + 1}`;
+      const price = document.getElementById('totalPrice')?.textContent || '-';
+      const list = loadVariants();
+      list.unshift({
+        name, date: new Date().toLocaleString('uz-UZ'), price,
+        type: state.type, w: state.w, h: state.h, d: state.d,
+        doors: state.doors, shelves: state.shelves, drawers: state.drawers, dividers: state.dividers,
+        materialId: state.materialId, surfaceFinish: state.surfaceFinish,
+        manualShelvesY: state.manualShelvesY, manualDividersX: state.manualDividersX, rods: state.rods
+      });
+      saveVariants(list.slice(0, 25));
+      if (inp) inp.value = '';
+      renderVariants();
+      if (typeof showToast === 'function') showToast(`Variant saqlandi: ${name}`);
+    });
+
+    // Mini-CRM (7 stages, localStorage)
+    const CRM_KEY = 'mebelcraft_crm_v6';
+    const CRM_STAGES = [
+      'Yangi murojaat', 'O\'lcham olish', 'Dizayn va tasdiqlash', 'Ishlab chiqarish',
+      'Tayyor / olib ketish', 'Yetkazish va o\'rnatish', 'To\'lov va yopish'
+    ];
+    function loadCrm() { try { return JSON.parse(localStorage.getItem(CRM_KEY) || '[]'); } catch { return []; } }
+    function saveCrm(arr) { localStorage.setItem(CRM_KEY, JSON.stringify(arr)); }
+    function renderCrmOrders() {
+      const box = document.getElementById('crmListBox');
+      const cnt = document.getElementById('crmCountLbl');
+      const list = loadCrm();
+      if (cnt) cnt.textContent = `${list.length} ta`;
+      if (!box) return;
+      if (!list.length) { box.innerHTML = '<div class="text-slate-500">Hali buyurtma qo‘shilmagan.</div>'; return; }
+      box.innerHTML = list.map((o, i) => `
+        <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-700 bg-slate-900/80 px-2.5 py-2">
+          <div><b class="text-white">${o.client}</b> <span class="text-slate-400">(${o.phone || 'tel yo‘q'})</span><br><span class="text-[10px] text-slate-400">${o.spec} • ${o.price} • ${o.date}</span></div>
+          <div class="flex items-center gap-1.5">
+            <select data-cidx="${i}" class="crm-stage-sel rounded border border-slate-600 bg-slate-800 px-1.5 py-1 text-[10px] text-slate-100">
+              ${CRM_STAGES.map(st => `<option value="${st}" ${st === o.stage ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+            <button data-cidx="${i}" class="crm-del-btn rounded bg-rose-600/70 px-2 py-1 text-[10px] text-white">✕</button>
+          </div>
+        </div>`).join('');
+      box.querySelectorAll('.crm-stage-sel').forEach(sel => sel.addEventListener('change', () => {
+        const arr = loadCrm();
+        if (arr[sel.dataset.cidx]) { arr[sel.dataset.cidx].stage = sel.value; saveCrm(arr); }
+      }));
+      box.querySelectorAll('.crm-del-btn').forEach(b => b.addEventListener('click', () => {
+        const arr = loadCrm();
+        arr.splice(parseInt(b.dataset.cidx, 10), 1);
+        saveCrm(arr);
+        renderCrmOrders();
+      }));
+    }
+    document.getElementById('btnCrmAdd')?.addEventListener('click', () => {
+      const cName = (document.getElementById('crmClientName')?.value || '').trim();
+      const cPhone = (document.getElementById('crmClientPhone')?.value || '').trim();
+      if (!cName) { if (typeof showToast === 'function') showToast('Mijoz ismini kiriting!'); return; }
+      const price = document.getElementById('totalPrice')?.textContent || '-';
+      const list = loadCrm();
+      list.unshift({
+        client: cName, phone: cPhone, stage: CRM_STAGES[0],
+        spec: `${state.type.toUpperCase()} ${state.w}×${state.h}×${state.d} mm`,
+        price, date: new Date().toLocaleDateString('uz-UZ')
+      });
+      saveCrm(list);
+      document.getElementById('crmClientName').value = '';
+      document.getElementById('crmClientPhone').value = '';
+      renderCrmOrders();
+      if (typeof showToast === 'function') showToast(`Buyurtma CRM ga qo‘shildi: ${cName}`);
+    });
+    // ============================================================
 
     renderLearnedModels();
     // Boot
