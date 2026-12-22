@@ -21,6 +21,43 @@ PUBLIC_URL = os.environ.get("RENDER_EXTERNAL_URL", "https://mebelcraft-ai-agent.
 DEFAULT_SHEET_CSV = "https://docs.google.com/spreadsheets/d/1R1Sh8WgETJ64qvLVTzAV-2AKvzsT6TskHopW2QvUMh4/gviz/tq?tqx=out:csv&sheet=Listlar_50"
 PRICES_SHEET_URL = os.environ.get("PRICES_SHEET_URL", DEFAULT_SHEET_CSV)
 LOCAL_DB_FILE = "materials_db.json"
+ORDERS_DB_FILE = "orders_db.json"
+CRM_STAGES = [
+    "Yangi murojaat",
+    "O'lcham olish",
+    "Dizayn va tasdiqlash",
+    "Ishlab chiqarish",
+    "Tayyor / olib ketish",
+    "Yetkazish va o'rnatish",
+    "To'lov va yopish",
+]
+FLATMA_TEMPLATES = [
+    ("Garderob 1800", "Garderob 1800x2200x600, 3 eshik, 4 polka, 2 tortma, eman"),
+    ("Kupe 2000", "Kupe 2000x2400x650, 2 eshik, 6 polka, 3 tortma, oq"),
+    ("Oshxona 3000", "Oshxona 3000x2400x600, 6 eshik, 6 polka, 3 tortma, oq"),
+    ("Kompyuter stoli 1200", "Shkaf 1200x750x600, 0 eshik, 1 polka, 3 tortma, yongoq"),
+    ("Prihojka 1400", "Shkaf 1400x2100x420, 2 eshik, 4 polka, 2 tortma, eman"),
+    ("Tumba 500", "Shkaf 500x550x450, 0 eshik, 0 polka, 2 tortma, oq"),
+]
+
+
+def load_orders_db() -> list:
+    if os.path.exists(ORDERS_DB_FILE):
+        try:
+            with open(ORDERS_DB_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                return data if isinstance(data, list) else []
+        except Exception:
+            pass
+    return []
+
+
+def save_orders_db(orders: list):
+    try:
+        with open(ORDERS_DB_FILE, "w", encoding="utf-8") as f:
+            json.dump(orders, f, ensure_ascii=False, indent=2)
+    except Exception:
+        pass
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
 BAZIS_SCRIPTS_DIR = os.environ.get("BAZIS_SCRIPTS_DIR", "bazis_scripts")
 
@@ -993,11 +1030,145 @@ def handle_update(update: dict):
                 "👋 <b>MebelCraft AI Agent</b>ga xush kelibsiz!\n\n"
                 "Model yaratish uchun yozing:\n"
                 "<code>Garderob 1500x2200x600, 3 eshik, 3 polka, 3 tortma, satin</code>\n\n"
-                "Materiallar ro'yxati: /materiallar\n"
-                "Yangi material qo'shish: <code>/material_qoshish antrasit 165000</code>"
+                "🎨 Materiallar: /materiallar\n"
+                "📦 Tayyor shablonlar: /templates\n"
+                "👥 Mini-CRM (buyurtmalar): /crm\n"
+                "🏷 Chegirmali KP (tijorat taklifi): <code>/offer 10 Garderob 1800x2200x600</code>\n"
+                "💻 BAZIS skript: <code>/bazis ...</code>\n"
+                "📋 12-bo'limli hujjat: <code>/hujjat ...</code>\n"
+                "📤 3D eksport (.obj/.stl): /obj\n"
+                "➕ Material qo'shish: <code>/material_qoshish antrasit 165000</code>"
             ),
             "parse_mode": "HTML",
             "reply_markup": {"inline_keyboard": [[{"text": "🌐 3D Agentni Ochish", "url": PUBLIC_URL}]]},
+        })
+        return
+
+    if text.lower().startswith("/templates"):
+        lines = ["📦 <b>Flatma Tayyor Shablonlari:</b>", ""]
+        for i, (title, cmd_txt) in enumerate(FLATMA_TEMPLATES, 1):
+            lines.append(f"{i}. <b>{title}</b>\n   <code>/yarat {cmd_txt}</code>")
+        lines.append("\nShablonni nusxalab yuboring yoki 3D Agentdagi <b>Flatma Studio</b> bo'limidan bir bosishda oching.")
+        tg_api("sendMessage", {
+            "chat_id": chat_id,
+            "text": "\n".join(lines),
+            "parse_mode": "HTML",
+            "reply_markup": {"inline_keyboard": [[{"text": "✨ Flatma Studio ni ochish", "url": PUBLIC_URL}]]},
+        })
+        return
+
+    if text.lower().startswith("/obj") or text.lower().startswith("/stl"):
+        tg_api("sendMessage", {
+            "chat_id": chat_id,
+            "text": (
+                "📤 <b>3D Eksport (.OBJ / .STL)</b>\n\n"
+                "3D modelni Blender, 3ds Max, SolidWorks yoki 3D printer uchun <b>.obj</b> va <b>.stl</b> formatida "
+                "3D Web Agent ichidagi <b>✨ Flatma Studio → 3D Eksport</b> bo'limidan bevosita yuklab olishingiz mumkin."
+            ),
+            "parse_mode": "HTML",
+            "reply_markup": {"inline_keyboard": [[{"text": "🌐 3D Eksportni ochish", "url": PUBLIC_URL}]]},
+        })
+        return
+
+    if text.lower().startswith("/crm") or text.lower().startswith("/orders"):
+        raw = re.sub(r"^/(crm|orders)\s*", "", text, flags=re.I).strip()
+        orders = load_orders_db()
+        if raw.lower().startswith("add "):
+            parts_raw = [x.strip() for x in raw[4:].split("|")]
+            client = parts_raw[0] if parts_raw else "Mijoz"
+            phone = parts_raw[1] if len(parts_raw) > 1 else ""
+            note = parts_raw[2] if len(parts_raw) > 2 else ""
+            oid = (max([o.get("id", 0) for o in orders]) + 1) if orders else 1
+            orders.insert(0, {
+                "id": oid,
+                "client": client,
+                "phone": phone,
+                "note": note,
+                "stage": CRM_STAGES[0],
+                "date": time.strftime("%Y-%m-%d"),
+            })
+            save_orders_db(orders)
+            tg_api("sendMessage", {
+                "chat_id": chat_id,
+                "text": f"✅ Buyurtma qo'shildi: <b>#{oid} {client}</b> ({phone})\nBosqich: <i>{CRM_STAGES[0]}</i>",
+                "parse_mode": "HTML",
+            })
+            return
+        if raw.lower().startswith("stage "):
+            m = re.match(r"stage\s+(\d+)\s+(\d+)", raw, flags=re.I)
+            if m:
+                oid, st_idx = int(m.group(1)), int(m.group(2))
+                if 1 <= st_idx <= len(CRM_STAGES):
+                    for o in orders:
+                        if o.get("id") == oid:
+                            o["stage"] = CRM_STAGES[st_idx - 1]
+                            save_orders_db(orders)
+                            tg_api("sendMessage", {
+                                "chat_id": chat_id,
+                                "text": f"🔄 Buyurtma <b>#{oid}</b> bosqichi yangilandi: <b>{o['stage']}</b>",
+                                "parse_mode": "HTML",
+                            })
+                            return
+            tg_api("sendMessage", {
+                "chat_id": chat_id,
+                "text": "✍️ Namuna: <code>/crm stage 1 3</code> (1-buyurtmani 3-bosqichga o'tkazish)",
+                "parse_mode": "HTML",
+            })
+            return
+        if raw.lower().startswith("del "):
+            m = re.match(r"del\s+(\d+)", raw, flags=re.I)
+            if m:
+                oid = int(m.group(1))
+                new_orders = [o for o in orders if o.get("id") != oid]
+                if len(new_orders) != len(orders):
+                    save_orders_db(new_orders)
+                    tg_api("sendMessage", {"chat_id": chat_id, "text": f"🗑 Buyurtma <b>#{oid}</b> o'chirildi.", "parse_mode": "HTML"})
+                    return
+        lines = [f"👥 <b>MebelCraft Mini-CRM ({len(orders)} ta buyurtma)</b>", ""]
+        if not orders:
+            lines.append("Hozircha buyurtmalar yo'q.")
+        else:
+            for o in orders[:15]:
+                lines.append(f"• <b>#{o['id']} {o['client']}</b> ({o.get('phone') or 'tel yoq'}) — <i>{o['stage']}</i>")
+                if o.get("note"):
+                    lines.append(f"  └ {o['note']}")
+        lines.append("\n<b>Bosqichlar:</b> " + ", ".join([f"{i}.{s}" for i, s in enumerate(CRM_STAGES, 1)]))
+        lines.append("\n<b>Buyruqlar:</b>\n<code>/crm add Ali | +998901234567 | Garderob 1800</code>\n<code>/crm stage 1 4</code>\n<code>/crm del 1</code>")
+        tg_api("sendMessage", {"chat_id": chat_id, "text": "\n".join(lines), "parse_mode": "HTML"})
+        return
+
+    if text.lower().startswith("/offer"):
+        raw = re.sub(r"^/offer\s*", "", text, flags=re.I).strip()
+        disc_pct = 0
+        m_disc = re.match(r"^(\d{1,2})%?\s+(.*)$", raw)
+        if m_disc:
+            disc_pct = min(50, max(0, int(m_disc.group(1))))
+            raw = m_disc.group(2).strip()
+        if not raw:
+            raw = "Garderob 1800x2200x600, 3 eshik, 4 polka, 2 tortma, eman"
+        params = parse_furniture_prompt(raw, mats)
+        report, url_3d = build_report(params, mats)
+        mat = mats.get(params["mat"], mats["oq"])
+        det_parts = build_bazis_detalirovka(params, mat["name"], thickness=16, edge_comp_mm=2.0, hdf_groove=True)
+        area_m2 = sum((dp["w"] * dp["h"] * dp["qty"]) / 1_000_000 for dp in det_parts)
+        base_price = int(round(area_m2 * mat["price"] * 1.45, -3))
+        discount_sum = int(round(base_price * disc_pct / 100.0, -3))
+        final_price = base_price - discount_sum
+        lines = [
+            "🏷 <b>Flatma-style Tijorat Taklifi (KP)</b>",
+            f"Model: <b>{params['type'].upper()} {params['w']}×{params['h']}×{params['d']} mm</b>",
+            f"Material: {mat['name']} ({area_m2:.2f} m²)",
+            f"Boshlang'ich narx (taxminiy): <b>{base_price:,} so'm</b>".replace(",", " "),
+        ]
+        if disc_pct > 0:
+            lines.append(f"Chegirma ({disc_pct}%): <b>-{discount_sum:,} so'm</b>".replace(",", " "))
+        lines.append(f"Yakuniy taklif: <b>{final_price:,} so'm</b>".replace(",", " "))
+        lines.append("\n<i>* Narx materiallar va ishlab chiqarish uchun taxminiy hisoblangan.</i>")
+        tg_api("sendMessage", {
+            "chat_id": chat_id,
+            "text": "\n".join(lines),
+            "parse_mode": "HTML",
+            "reply_markup": {"inline_keyboard": [[{"text": "🌐 3D Model va To'liq Smeta", "url": url_3d}]]},
         })
         return
 

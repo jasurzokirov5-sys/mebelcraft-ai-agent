@@ -1,29 +1,48 @@
-MebelCraft AI Agent (Full v5) — Barcha Fayllar va O'rnatish Qo'llanmasi
-======================================================================
+MebelCraft AI Agent v6 (Flatma Studio Edition) — O'rnatish va Foydalanish Qo'llanmasi
+================================================================================
 
-Arxiv ichidagi barcha fayllar (hammasi bitta joyda):
-1. server.py              -> Telegram bot va Flask server (asosiy/root papkaga)
-2. MASTER_SKILL.md        -> AI muhandis qoidalari va 11/12-bandli standartlar (root papkaga)
-3. materials_eman50.json  -> 50 ta Eman.uz material katalogi (root papkaga)
-4. bazis_watcher.py       -> Windows'da mebelcraft_*.js fayllarni BAZIS'ga ko'chiruvchi skript
-5. test_agent.py          -> Sintaksis va funksional test skripti (root papkaga)
-6. public/index.html      -> 3D konstruktor (Pro-v4 + YANGI erkin Shtanga funksiyasi!)
-7. QOLLANMA_UZ.txt        -> Ushbu qo'llanma
+1. YANGI QO'SHILGAN FUNKSIYALAR (v6 — Flatma Studio)
+----------------------------------------------------
+Web 3D Agent (public/index.html) -> "✨ Flatma Studio" bo'limi:
+- 📦 Tayyor shablonlar: Garderob 1800, Kupe 2000, Oshxona 3000, Kompyuter stoli 1200, Prihojka 1400, Tumba 500
+- 🎨 Yuza turi (Surface Finish): Mat, Yaltiroq, Metall, Shisha, Ko'zgu (3D da real vaqtda)
+- ✏️ Flatma Sketch (2D Eskiz -> 3D): maydonga bosib o'rta baka, polka, tortma chizish va 3D ga aylantirish
+- 🔧 Yig'ish qo'llanmasi rejimi: 1–8 bosqichli slayder va cheklist
+- 📤 3D Eksport: .OBJ va .STL formatida haqiqiy yuklab olish (Blender, 3ds Max, SolidWorks, 3D printer)
+- 🗂 Loyiha variantlari: bir nechta versiyani saqlash, taqqoslash, tiklash va o'chirish (localStorage)
+- 👥 Mini-CRM (7 bosqichli): mijoz buyurtmalari va bosqichlarini boshqarish (localStorage)
 
-YANGI QO'SHILGAN (v5):
-- Avtomatik qat'iy shtanga olib tashlandi.
-- Alohida "➕ Shtanga" funksiyasi qo'shildi (6 tagacha shtanga):
-  * Tepa / Past (mm) slayder va -20 / +20 tugmalari
-  * Orqa / Oldi (mm) slayder va -10 / +10 tugmalari
-  * Bo'lim tanlash (Butun eni, 1-bo'lim, 2-bo'lim ...)
-  * Metall flanetslar bilan to'g'ri o'rnatish va 🗑 o'chirish tugmasi
+Oldingi barcha funksiyalar (v5 Shtanga + v4):
+- Erkin joylashuvchi Shtanga (tepaga/pastga, oldinga/orqaga, bo'lim tanlash, qo'shish/o'chirish)
+- Eman.uz 50 material katalogi, 2D raskroy (Guillotine BSSF), Prisadka, DXF, KP, Birkalar, BAZIS .js
 
-O'RNATISH TARTIBI:
-1. ZIP arxivni oching (Extract All / Hammasini chiqarish).
-2. GitHub: https://github.com/jasurzokirov5-sys/mebelcraft-ai-agent ni oching.
-3. Root (asosiy) papkaga "Add file -> Upload files" orqali quyidagi 5 ta faylni yuklang:
-   server.py, MASTER_SKILL.md, materials_eman50.json, test_agent.py, bazis_watcher.py
-   va "Commit changes" bosing.
-4. GitHub'dagi "public" papkasini ochib, "Add file -> Upload files" orqali
-   arxivdagi public/index.html faylini yuklang va "Commit changes" bosing.
-5. Render (https://mebelcraft-ai-agent.onrender.com) 1-3 daqiqada avtomatik yangilanadi.
+Telegram Bot (server.py) yangi buyruqlari:
+- /templates — 6 ta tayyor shablon ro'yxati
+- /crm (yoki /orders) — 7 bosqichli buyurtmalar bazasi (orders_db.json)
+  * /crm add Ali | +998901234567 | Garderob 1800
+  * /crm stage 1 4
+  * /crm del 1
+- /offer 10 Garderob 1800x2200x600, 3 eshik, 4 polka, 2 tortma, eman — chegirmali KP + 3D havola
+- /obj (yoki /stl) — 3D eksport (.obj/.stl) yo'riqnomasi va havola
+
+2. GITHUB VA RENDER GA YUKLASH (TELEFONDA)
+------------------------------------------
+1. ZIP faylni oching (Extract).
+2. GitHub repo sahifasiga kiring: https://github.com/jasurzokirov5-sys/mebelcraft-ai-agent
+3. Asosiy sahifada "+" -> "Upload files" ni bosing va quyidagilarni yuklab "Commit changes" qiling:
+   - server.py
+   - QOLLANMA_UZ.txt
+   - MASTER_SKILL.md
+   - materials_eman50.json
+   - bazis_watcher.py
+   - test_agent.py
+4. So'ng "public" papkasiga kiring, "+" -> "Upload files" ni bosing va ichidagi:
+   - index.html
+   faylini yuklab "Commit changes" qiling.
+5. Render avtomatik qayta ishga tushadi (2–3 daqiqa).
+
+3. Eslatma (Cloud / Pullik Flatma funksiyalari)
+-----------------------------------------------
+Flatma.com ning ko'p foydalanuvchili SaaS jamoa kabineti, ommaviy katalog/do'kon va bulutli AI video
+rendering funksiyalari tashqi pullik server/API talab qiladi. Qolgan barcha konstruktor, eskiz,
+eksport, yig'ish, shablon, variant va mini-CRM funksiyalari ushbu to'plamda bepul ishlaydi.
